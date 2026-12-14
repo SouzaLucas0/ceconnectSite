@@ -289,12 +289,24 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const [usageCount, allowed] = await limits.redis.eval<[number, number]>(
+    const usageResult: unknown = await limits.redis.eval(
       incrementUsageScript,
       [`ceconnect:chat:usage:${client.id}`],
       [String(DAILY_MESSAGE_LIMIT), String(DAILY_WINDOW_SECONDS)],
     );
-    if (allowed !== 1) {
+    if (
+      !Array.isArray(usageResult) ||
+      typeof usageResult[0] !== "number" ||
+      !Number.isInteger(usageResult[0]) ||
+      usageResult[0] < 0 ||
+      typeof usageResult[1] !== "number" ||
+      (usageResult[1] !== 0 && usageResult[1] !== 1)
+    ) {
+      throw new Error("O contador diário do chat retornou um valor inválido.");
+    }
+
+    const [usageCount, allowed] = usageResult;
+    if (allowed === 0) {
       return jsonResponse(
         { error: "Você atingiu o limite de 50 mensagens nas últimas 24 horas.", usageCount },
         429,
