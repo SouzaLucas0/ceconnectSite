@@ -1407,7 +1407,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <!-- 3 Interactive Scenario Cards -->
               <div class="flex flex-col gap-3">
-                <button type="button" data-prompt="Consigo criar um agente para fazer orçamento?" class="ce-quick-prompt group relative w-full text-left p-4 rounded-xl bg-navy-elevated/90 border border-dark-outline-variant hover:border-emerald-bright/80 hover:bg-navy-elevated hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-black/15 flex items-start gap-3.5" data-reveal-bound="1">
+                <button type="button" disabled aria-disabled="true" data-prompt="Consigo criar um agente para fazer orçamento?" class="ce-quick-prompt group relative w-full text-left p-4 rounded-xl bg-navy-elevated/90 border border-dark-outline-variant hover:border-emerald-bright/80 hover:bg-navy-elevated hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-black/15 flex items-start gap-3.5" data-reveal-bound="1">
                   <div class="w-10 h-10 rounded-lg bg-emerald-bright/15 border border-emerald-bright/30 text-emerald-bright flex items-center justify-center shrink-0 mt-0.5">
                     <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
                   </div>
@@ -1420,7 +1420,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                 </button>
 
-                <button type="button" data-prompt="Como funciona o atendimento automático 24h no WhatsApp da minha empresa?" class="ce-quick-prompt group relative w-full text-left p-4 rounded-xl bg-navy-elevated/90 border border-dark-outline-variant hover:border-dark-secondary/80 hover:bg-navy-elevated hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-black/15 flex items-start gap-3.5" data-reveal-bound="1">
+                <button type="button" disabled aria-disabled="true" data-prompt="Como funciona o atendimento automático 24h no WhatsApp da minha empresa?" class="ce-quick-prompt group relative w-full text-left p-4 rounded-xl bg-navy-elevated/90 border border-dark-outline-variant hover:border-dark-secondary/80 hover:bg-navy-elevated hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-black/15 flex items-start gap-3.5" data-reveal-bound="1">
                   <div class="w-10 h-10 rounded-lg bg-dark-secondary/15 border border-dark-secondary/30 text-dark-secondary flex items-center justify-center shrink-0 mt-0.5">
                     <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule_send</span>
                   </div>
@@ -1433,7 +1433,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                 </button>
 
-                <button type="button" data-prompt="Consigo transferir o cliente para um vendedor humano sem perder o histórico?" class="ce-quick-prompt group relative w-full text-left p-4 rounded-xl bg-navy-elevated/90 border border-dark-outline-variant hover:border-emerald-bright/80 hover:bg-navy-elevated hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-black/15 flex items-start gap-3.5" data-reveal-bound="1">
+                <button type="button" disabled aria-disabled="true" data-prompt="Consigo transferir o cliente para um vendedor humano sem perder o histórico?" class="ce-quick-prompt group relative w-full text-left p-4 rounded-xl bg-navy-elevated/90 border border-dark-outline-variant hover:border-emerald-bright/80 hover:bg-navy-elevated hover:-translate-y-0.5 transition-all duration-200 shadow-lg shadow-black/15 flex items-start gap-3.5" data-reveal-bound="1">
                   <div class="w-10 h-10 rounded-lg bg-emerald-bright/15 border border-emerald-bright/30 text-emerald-bright flex items-center justify-center shrink-0 mt-0.5">
                     <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
                   </div>
@@ -1449,7 +1449,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <!-- CTA Button + Live Telemetry Strip -->
               <div class="pt-1 flex flex-col gap-4">
-                <button id="ce-focus-chat-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-label-lg shadow-xl shadow-emerald-bright/25 hover:bg-light-surface transition-all duration-200">
+                <button id="ce-focus-chat-btn" type="button" disabled aria-disabled="true" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-label-lg shadow-xl shadow-emerald-bright/25 hover:bg-light-surface transition-all duration-200">
                   <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
                   <span>Escrever minha própria pergunta</span>
                   <span class="material-symbols-outlined text-[18px] hidden lg:inline-block" aria-hidden="true">arrow_forward</span>
@@ -1524,19 +1524,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <button type="button" title="Compartilhar" class="hover:text-[#0F172A] transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span></button>
                   <button type="button" title="Buscar" class="hover:text-[#0F172A] transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span></button>
                   <button type="button" title="Mais opções" class="hover:text-[#0F172A] transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_horiz</span></button>
-                  <button id="ce-chat-config-btn" type="button" title="Configurar token GPT / Endpoint" class="hover:text-[#0F172A] transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span></button>
+                  <button id="ce-chat-config-btn" type="button" title="Informações do assistente" class="hover:text-[#0F172A] transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span></button>
                   <button type="button" title="Fechar" class="hover:text-[#0F172A] transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span></button>
                 </div>
               </div>
 
-              <!-- Hidden GPT Token / Endpoint Config Panel (toggled via Info icon) -->
+              <!-- Chat endpoint information -->
               <div id="ce-chat-config-panel" class="hidden bg-[#F8FAFC] border-b border-[#E2E8F0] px-4 py-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-[12px]">
-                <input id="ce-chat-api-key" type="password" placeholder="Token temporário OpenAI (sk-...) — salvo só na sessão" class="flex-1 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-[12px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#29D6F2]">
-                <input id="ce-chat-api-endpoint" type="text" placeholder="ou URL do backend (.env)" class="sm:w-48 rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-[12px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#29D6F2]">
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button id="ce-chat-config-save" type="button" class="px-3 py-1.5 rounded-lg bg-[#00C47D] hover:bg-[#00AD6E] text-white font-medium transition-colors">Salvar</button>
-                  <button id="ce-chat-config-clear" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#E2E8F0] hover:bg-[#CBD5E1] text-[#334155] font-medium transition-colors">Limpar</button>
-                </div>
+                <p class="text-[#334155]">As mensagens são processadas pelo servidor CEConnect. O uso é limitado a 50 mensagens por período de 24 horas.</p>
               </div>
 
               <!-- Chat Canvas with WhatsApp-like Beige Pattern -->
@@ -1569,7 +1564,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <!-- Bottom Interactive Composer -->
               <form id="ce-chat-form" class="bg-white border-t border-[#E2E8F0] px-3 py-2.5 flex items-center gap-2.5">
                 <!-- Assinado Toggle -->
-                <button id="ce-chat-signed-toggle" type="button" role="switch" aria-checked="true" class="flex items-center gap-1.5 shrink-0 cursor-pointer">
+                <button id="ce-chat-signed-toggle" type="button" disabled aria-disabled="true" role="switch" aria-checked="true" class="flex items-center gap-1.5 shrink-0 cursor-pointer">
                   <span id="ce-chat-signed-track" class="w-8 h-4 rounded-full bg-[#29D6F2] relative transition-colors">
                     <span id="ce-chat-signed-thumb" class="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-white shadow transition-transform"></span>
                   </span>
@@ -1578,8 +1573,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
                 <!-- Text Input Box with Orange Send Button -->
                 <div class="flex-1 flex items-center rounded-xl border border-[#29D6F2] bg-white pl-3 pr-1.5 py-1 focus-within:ring-2 focus-within:ring-[#29D6F2]/30">
-                  <input id="ce-chat-input" type="text" placeholder="Digite uma mensagem... (/ para atalhos)" autocomplete="off" class="w-full bg-transparent text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none">
-                  <button id="ce-chat-send" type="submit" title="Enviar mensagem (Enter)" class="w-7 h-7 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer">
+                  <input id="ce-chat-input" type="text" disabled aria-disabled="true" placeholder="Digite uma mensagem... (/ para atalhos)" autocomplete="off" class="w-full bg-transparent text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none">
+                  <button id="ce-chat-send" type="submit" disabled aria-disabled="true" title="Enviar mensagem (Enter)" class="w-7 h-7 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer">
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
                   </button>
                 </div>
@@ -3917,15 +3912,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var scrollBottomBtn = document.getElementById('ce-chat-scroll-bottom');
       var configBtn = document.getElementById('ce-chat-config-btn');
       var configPanel = document.getElementById('ce-chat-config-panel');
-      var apiKeyInput = document.getElementById('ce-chat-api-key');
-      var apiEndpointInput = document.getElementById('ce-chat-api-endpoint');
-      var configSaveBtn = document.getElementById('ce-chat-config-save');
-      var configClearBtn = document.getElementById('ce-chat-config-clear');
       var isSigned = true;
       var isSending = false;
 
-      // Em produção, aponte window.CECONNECT_CHAT_ENDPOINT para a rota do seu backend que lê o token do .env
-      var defaultEndpoint = window.CECONNECT_CHAT_ENDPOINT || '';
+      function hasCookieConsent() {
+        return document.cookie.split(';').some(function (cookie) {
+          return cookie.trim() === 'ceconnect_cookie_consent=accepted';
+        });
+      }
+
       var chatHistory = [
         {
           role: 'system',
@@ -3993,75 +3988,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       async function requestGptReply() {
-        var endpoint = (window.sessionStorage.getItem('ce_chat_endpoint') || defaultEndpoint || '').trim();
-        var tempKey = (window.sessionStorage.getItem('ce_temp_openai_key') || '').trim();
-
-        if (endpoint) {
-          var epRes = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ messages: chatHistory })
-          });
-          if (!epRes.ok) throw new Error('Erro no endpoint (' + epRes.status + ')');
-          var epData = await epRes.json();
-          return epData.reply || (epData.choices && epData.choices[0] && epData.choices[0].message && epData.choices[0].message.content) || '';
+        var res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ messages: chatHistory })
+        });
+        var data;
+        try {
+          data = await res.json();
+        } catch {
+          throw new Error('O assistente está temporariamente indisponível.');
         }
-
-        if (tempKey) {
-          var res = await fetch('https://api.openai.com/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': 'Bearer ' + tempKey
-            },
-            body: JSON.stringify({
-              model: 'gpt-4o-mini',
-              messages: chatHistory,
-              temperature: 0.7
-            })
-          });
-          if (!res.ok) {
-            var errText = await res.text();
-            throw new Error('OpenAI (' + res.status + '): ' + errText.slice(0, 120));
-          }
-          var data = await res.json();
-          return (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
-        }
-
-        return null;
+        if (!res.ok) throw new Error(data.error || 'Não foi possível enviar a mensagem.');
+        return data.reply || '';
       }
 
       if (configBtn && configPanel) {
-        if (apiKeyInput) apiKeyInput.value = window.sessionStorage.getItem('ce_temp_openai_key') || '';
-        if (apiEndpointInput) apiEndpointInput.value = window.sessionStorage.getItem('ce_chat_endpoint') || '';
-
         configBtn.addEventListener('click', function () {
           configPanel.classList.toggle('hidden');
-        });
-      }
-
-      if (configSaveBtn && configPanel) {
-        configSaveBtn.addEventListener('click', function () {
-          if (apiKeyInput) {
-            var k = apiKeyInput.value.trim();
-            if (k) window.sessionStorage.setItem('ce_temp_openai_key', k);
-            else window.sessionStorage.removeItem('ce_temp_openai_key');
-          }
-          if (apiEndpointInput) {
-            var ep = apiEndpointInput.value.trim();
-            if (ep) window.sessionStorage.setItem('ce_chat_endpoint', ep);
-            else window.sessionStorage.removeItem('ce_chat_endpoint');
-          }
-          configPanel.classList.add('hidden');
-        });
-      }
-
-      if (configClearBtn) {
-        configClearBtn.addEventListener('click', function () {
-          window.sessionStorage.removeItem('ce_temp_openai_key');
-          window.sessionStorage.removeItem('ce_chat_endpoint');
-          if (apiKeyInput) apiKeyInput.value = '';
-          if (apiEndpointInput) apiEndpointInput.value = '';
         });
       }
 
@@ -4098,7 +4043,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sendBtn = document.getElementById('ce-chat-send');
 
       async function submitChatMessage() {
-        if (!chatInput || !chatMessages) return;
+        if (!hasCookieConsent() || !chatInput || !chatMessages) return;
         var text = chatInput.value.trim();
         if (!text || isSending) return;
 
@@ -4149,12 +4094,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             chatHistory.push({ role: 'assistant', content: reply });
             appendIncomingMessage(reply);
           } else {
-            var fallback = 'Recebi sua mensagem! Para ativar respostas reais do GPT, clique no ícone (i) acima e cole seu token temporário ou endpoint do .env.';
+            var fallback = 'O assistente não retornou uma resposta. Tente novamente mais tarde.';
             appendIncomingMessage(fallback);
           }
         } catch (err) {
           if (typingRow && typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
-          appendIncomingMessage('Não foi possível conectar ao GPT agora. Verifique seu token ou endpoint no ícone (i).');
+          appendIncomingMessage(err instanceof Error ? err.message : 'Não foi possível conectar ao assistente agora.');
         } finally {
           isSending = false;
         }
