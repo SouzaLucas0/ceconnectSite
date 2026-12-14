@@ -4040,8 +4040,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      var sendBtn = document.getElementById('ce-chat-send');
-
       async function submitChatMessage() {
         if (!hasCookieConsent() || !chatInput || !chatMessages) return;
         var text = chatInput.value.trim();
@@ -4105,48 +4103,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       }
 
-      if (chatForm) {
-        chatForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          submitChatMessage();
-        });
-      }
-
-      if (sendBtn) {
-        sendBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          submitChatMessage();
-        });
-      }
-
-      if (chatInput) {
-        chatInput.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            submitChatMessage();
-          }
-        });
-      }
-
-      var quickPrompts = document.querySelectorAll('.ce-quick-prompt[data-prompt]');
-      quickPrompts.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          if (!chatInput || isSending) return;
-          chatInput.value = btn.getAttribute('data-prompt') || '';
-          chatInput.focus();
-          submitChatMessage();
-        });
-      });
-
-      var focusChatBtn = document.getElementById('ce-focus-chat-btn');
-      if (focusChatBtn && chatInput) {
-        focusChatBtn.addEventListener('click', function () {
-          chatInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          window.setTimeout(function () {
-            chatInput.focus();
-          }, 220);
-        });
-      }
     })();
 
     (function () {

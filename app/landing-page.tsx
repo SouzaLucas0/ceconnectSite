@@ -63,17 +63,6 @@ export default function LandingPage({ markup, styles, scripts }: LandingPageProp
   const [consent, setConsent] = useState<CookieConsent>("unknown");
 
   useEffect(() => {
-    if (document.documentElement.dataset.ceconnectScriptsLoaded === "true") return;
-    document.documentElement.dataset.ceconnectScriptsLoaded = "true";
-
-    scripts.forEach((content) => {
-      const script = document.createElement("script");
-      script.textContent = content;
-      document.body.appendChild(script);
-    });
-  }, [scripts]);
-
-  useEffect(() => {
     const savedConsent = document.cookie
       .split(";")
       .map((cookie) => cookie.trim())
@@ -105,6 +94,151 @@ export default function LandingPage({ markup, styles, scripts }: LandingPageProp
 
     document.getElementById("ce-chat-form")?.setAttribute("aria-disabled", String(!chatEnabled));
   }, [consent]);
+
+  useEffect(() => {
+    const form = document.getElementById("ce-chat-form") as HTMLFormElement | null;
+    const input = document.getElementById("ce-chat-input") as HTMLInputElement | null;
+    const messages = document.getElementById("ce-chat-messages");
+    const sendButton = document.getElementById("ce-chat-send") as HTMLButtonElement | null;
+    const focusButton = document.getElementById("ce-focus-chat-btn");
+    if (!form || !input || !messages) return;
+
+    let sending = false;
+    const history: Array<{ role: "user" | "assistant"; content: string }> = [
+      { role: "assistant", content: "Olá, qual a sua dúvida em relação aos agentes de IA do CEConnect?" },
+    ];
+
+    const hasConsent = () =>
+      document.cookie.split(";").some((cookie) => cookie.trim() === `${CONSENT_COOKIE}=accepted`);
+
+    const appendMessage = (text: string, fromUser: boolean) => {
+      const row = document.createElement("div");
+      row.className = fromUser
+        ? "self-end flex items-start gap-2 max-w-[85%]"
+        : "flex items-start gap-2 max-w-[82%]";
+
+      const bubble = document.createElement("div");
+      bubble.className = fromUser
+        ? "bg-[#29D6F2] text-[#0F172A] rounded-xl rounded-tr-sm px-3.5 py-2.5 shadow-sm"
+        : "bg-white rounded-xl rounded-tl-sm px-3 py-2 shadow-sm border border-black/[0.04]";
+
+      if (!fromUser) {
+        const sender = document.createElement("p");
+        sender.className = "text-[11px] font-semibold text-[#06B6D4] leading-tight mb-0.5";
+        sender.textContent = "Seu Assistente Virtual";
+        bubble.appendChild(sender);
+      }
+
+      const body = document.createElement("p");
+      body.className = "text-[13.5px] leading-snug break-words whitespace-pre-line";
+      body.textContent = text;
+      bubble.appendChild(body);
+      row.appendChild(bubble);
+      messages.appendChild(row);
+      messages.scrollTop = messages.scrollHeight;
+      return row;
+    };
+
+    const submitMessage = async (value: string) => {
+      const text = value.trim();
+      if (!text || sending || !hasConsent()) return;
+
+      sending = true;
+      input.value = "";
+      appendMessage(text, true);
+      history.push({ role: "user", content: text });
+      if (sendButton) sendButton.disabled = true;
+
+      const typing = document.createElement("div");
+      typing.className = "flex items-start gap-2 max-w-[82%]";
+      const typingText = document.createElement("p");
+      typingText.className = "text-[13px] text-[#64748B] italic";
+      typingText.textContent = "digitando...";
+      typing.appendChild(typingText);
+      messages.appendChild(typing);
+      messages.scrollTop = messages.scrollHeight;
+
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ messages: history }),
+        });
+        const result: { reply?: unknown; error?: unknown } = await response.json();
+        if (!response.ok) {
+          throw new Error(
+            typeof result.error === "string" ? result.error : "Não foi possível enviar a mensagem.",
+          );
+        }
+        if (typeof result.reply !== "string" || !result.reply.trim()) {
+          throw new Error("O assistente não retornou uma resposta válida.");
+        }
+
+        history.push({ role: "assistant", content: result.reply });
+        appendMessage(result.reply, false);
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : "Não foi possível conectar ao assistente agora.";
+        appendMessage(message, false);
+      } finally {
+        typing.remove();
+        sending = false;
+        if (sendButton) sendButton.disabled = !hasConsent();
+      }
+    };
+
+    const handleSubmit = (event: Event) => {
+      event.preventDefault();
+      void submitMessage(input.value);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    };
+
+    form.addEventListener("submit", handleSubmit);
+    input.addEventListener("keydown", handleKeyDown);
+
+    const quickPromptButtons = document.querySelectorAll<HTMLButtonElement>(
+      ".ce-quick-prompt[data-prompt]",
+    );
+    const quickPromptHandlers = new Map<HTMLButtonElement, () => void>();
+    quickPromptButtons.forEach((button) => {
+      const handleClick = () => {
+        const prompt = button.dataset.prompt;
+        if (prompt) void submitMessage(prompt);
+      };
+      quickPromptHandlers.set(button, handleClick);
+      button.addEventListener("click", handleClick);
+    });
+
+    const handleFocusClick = () => {
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.setTimeout(() => input.focus(), 220);
+    };
+    focusButton?.addEventListener("click", handleFocusClick);
+
+    return () => {
+      form.removeEventListener("submit", handleSubmit);
+      input.removeEventListener("keydown", handleKeyDown);
+      quickPromptHandlers.forEach((handler, button) => button.removeEventListener("click", handler));
+      focusButton?.removeEventListener("click", handleFocusClick);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (document.documentElement.dataset.ceconnectScriptsLoaded === "true") return;
+    document.documentElement.dataset.ceconnectScriptsLoaded = "true";
+
+    scripts.forEach((content) => {
+      const script = document.createElement("script");
+      script.textContent = content;
+      document.body.appendChild(script);
+    });
+  }, [scripts]);
 
   const chooseConsent = (choice: "accepted" | "rejected") => {
     const secure = window.location.protocol === "https:" ? "; Secure" : "";
