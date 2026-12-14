@@ -96,12 +96,12 @@ export default function LandingPage({ markup, styles, scripts }: LandingPageProp
   }, [consent]);
 
   useEffect(() => {
-    const form = document.getElementById("ce-chat-form") as HTMLFormElement | null;
+    const composer = document.getElementById("ce-chat-form");
     const input = document.getElementById("ce-chat-input") as HTMLInputElement | null;
     const messages = document.getElementById("ce-chat-messages");
     const sendButton = document.getElementById("ce-chat-send") as HTMLButtonElement | null;
     const focusButton = document.getElementById("ce-focus-chat-btn");
-    if (!form || !input || !messages) return;
+    if (!composer || !input || !messages) return;
 
     let sending = false;
     const history: Array<{ role: "user" | "assistant"; content: string }> = [
@@ -188,19 +188,18 @@ export default function LandingPage({ markup, styles, scripts }: LandingPageProp
       }
     };
 
-    const handleSubmit = (event: Event) => {
-      event.preventDefault();
+    const handleSendClick = () => {
       void submitMessage(input.value);
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
-        form.requestSubmit();
+        void submitMessage(input.value);
       }
     };
 
-    form.addEventListener("submit", handleSubmit);
     input.addEventListener("keydown", handleKeyDown);
+    sendButton?.addEventListener("click", handleSendClick);
 
     const quickPromptButtons = document.querySelectorAll<HTMLButtonElement>(
       ".ce-quick-prompt[data-prompt]",
@@ -222,8 +221,8 @@ export default function LandingPage({ markup, styles, scripts }: LandingPageProp
     focusButton?.addEventListener("click", handleFocusClick);
 
     return () => {
-      form.removeEventListener("submit", handleSubmit);
       input.removeEventListener("keydown", handleKeyDown);
+      sendButton?.removeEventListener("click", handleSendClick);
       quickPromptHandlers.forEach((handler, button) => button.removeEventListener("click", handler));
       focusButton?.removeEventListener("click", handleFocusClick);
     };

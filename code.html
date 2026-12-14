@@ -1562,7 +1562,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
 
               <!-- Bottom Interactive Composer -->
-              <form id="ce-chat-form" class="bg-white border-t border-[#E2E8F0] px-3 py-2.5 flex items-center gap-2.5">
+              <div id="ce-chat-form" role="group" aria-label="Enviar mensagem no chat" class="bg-white border-t border-[#E2E8F0] px-3 py-2.5 flex items-center gap-2.5">
                 <!-- Assinado Toggle -->
                 <button id="ce-chat-signed-toggle" type="button" disabled aria-disabled="true" role="switch" aria-checked="true" class="flex items-center gap-1.5 shrink-0 cursor-pointer">
                   <span id="ce-chat-signed-track" class="w-8 h-4 rounded-full bg-[#29D6F2] relative transition-colors">
@@ -1574,7 +1574,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <!-- Text Input Box with Orange Send Button -->
                 <div class="flex-1 flex items-center rounded-xl border border-[#29D6F2] bg-white pl-3 pr-1.5 py-1 focus-within:ring-2 focus-within:ring-[#29D6F2]/30">
                   <input id="ce-chat-input" type="text" disabled aria-disabled="true" placeholder="Digite uma mensagem... (/ para atalhos)" autocomplete="off" class="w-full bg-transparent text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none">
-                  <button id="ce-chat-send" type="submit" disabled aria-disabled="true" title="Enviar mensagem (Enter)" class="w-7 h-7 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer">
+                  <button id="ce-chat-send" type="button" disabled aria-disabled="true" title="Enviar mensagem (Enter)" class="w-7 h-7 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer">
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_upward</span>
                   </button>
                 </div>
@@ -1582,7 +1582,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button type="button" title="Gravar áudio" class="text-[#475569] hover:text-[#0F172A] shrink-0">
                   <span class="material-symbols-outlined text-[19px]" aria-hidden="true">mic</span>
                 </button>
-              </form>
+              </div>
             </div>
                 </div>
               </div>
