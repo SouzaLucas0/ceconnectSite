@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type LandingPageProps = {
   markup: string;
@@ -61,6 +61,8 @@ function CookieBanner({
 
 export default function LandingPage({ markup, styles, scripts }: LandingPageProps) {
   const [consent, setConsent] = useState<CookieConsent>("unknown");
+  const markupHtml = useMemo(() => ({ __html: markup }), [markup]);
+  const stylesHtml = useMemo(() => ({ __html: styles }), [styles]);
 
   useEffect(() => {
     const savedConsent = document.cookie
@@ -247,10 +249,10 @@ export default function LandingPage({ markup, styles, scripts }: LandingPageProp
 
   return (
     <div>
-      <style dangerouslySetInnerHTML={{ __html: styles }} />
+      <style dangerouslySetInnerHTML={stylesHtml} />
       <div
         className="bg-[#F3F8FF] text-light-on-surface font-body antialiased"
-        dangerouslySetInnerHTML={{ __html: markup }}
+        dangerouslySetInnerHTML={markupHtml}
       />
       <CookieBanner consent={consent} onChoose={chooseConsent} />
     </div>
