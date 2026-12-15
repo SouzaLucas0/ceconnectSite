@@ -58,8 +58,10 @@ export function SiteFooter() {
                   role="group"
                   aria-label="Escolher assunto da conversa"
                 >
-                  <button
-                    type="button"
+                  <a
+                    href="https://wa.me/556992712747?text=Quero%20contratar%20para%20minha%20empresa"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     data-footer-topic="Quero contratar para minha empresa"
                     className="footer-topic-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-label font-semibold bg-emerald-bright/20 border border-emerald-bright text-emerald-bright transition-all cursor-pointer"
                   >
@@ -69,9 +71,11 @@ export function SiteFooter() {
                     <span>
                       {"Quero contratar para minha empresa"}
                     </span>
-                  </button>
-                  <button
-                    type="button"
+                  </a>
+                  <a
+                    href="https://wa.me/556992712747?text=Quero%20ver%20uma%20demonstra%C3%A7%C3%A3o"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     data-footer-topic="Quero ver uma demonstração"
                     className="footer-topic-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-label font-semibold bg-white/5 border border-dark-outline-variant text-on-navy hover:bg-white/10 transition-all cursor-pointer"
                   >
@@ -81,9 +85,11 @@ export function SiteFooter() {
                     <span>
                       {"Quero ver uma demonstração"}
                     </span>
-                  </button>
-                  <button
-                    type="button"
+                  </a>
+                  <a
+                    href="https://wa.me/556992712747?text=J%C3%A1%20sou%20cliente%2C%20preciso%20de%20suporte"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     data-footer-topic="Já sou cliente, preciso de suporte"
                     className="footer-topic-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-label font-semibold bg-white/5 border border-dark-outline-variant text-on-navy hover:bg-white/10 transition-all cursor-pointer"
                   >
@@ -93,7 +99,7 @@ export function SiteFooter() {
                     <span>
                       {"Já sou cliente, preciso de suporte"}
                     </span>
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>
@@ -135,7 +141,7 @@ export function SiteFooter() {
                     {" 69 9271-2747 "}
                   </p>
                   <p className="font-body text-[12px] text-on-navy-muted">
-                    {"Seg–Sex: 08h–12h e 14h–18h · Sáb: 08h–12h"}
+                    {"Seg–Sex: 08h–12h e 14h–18h"}
                   </p>
                 </div>
                 <a
@@ -170,7 +176,7 @@ export function SiteFooter() {
               <img src="/logo-ceconnect.png" alt="" className="h-8 w-10 object-cover" aria-hidden="true" />
               <div className="flex flex-col">
                 <span className="font-headline text-[18px] font-bold text-on-navy leading-none">
-                  {"CEConnect CRM"}
+                  {"CEConnect"}
                 </span>
                 <span className="font-label text-[11px] text-on-navy-muted pt-1">
                   {"Atendimento inteligente no WhatsApp"}
@@ -294,7 +300,7 @@ export function SiteFooter() {
           <p className="font-body text-center sm:text-left">
             {" Uma solução "}
             <span className="text-on-navy font-semibold">
-              {"CEConnect CRM"}
+              {"CEConnect"}
             </span>
             {" · Todos os direitos reservados. "}
           </p>

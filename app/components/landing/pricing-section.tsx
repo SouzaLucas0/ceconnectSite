@@ -160,8 +160,9 @@ export function PricingSection() {
             </div>
             <footer>
               <a
-                href="#contato"
+                href="https://api.whatsapp.com/send/?phone=556992712747&text=Quero+agendar+uma+demonstra%C3%A7%C3%A3o+do+CEConnect&type=phone_number&app_absent=0"
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-light-surface text-navy border border-light-outline-variant font-label text-[14px] font-semibold hover:bg-light-surface-container-low transition-colors"
+                target="_blank"
               >
                 <span>
                   {"Contratar no WhatsApp"}
@@ -307,7 +308,8 @@ export function PricingSection() {
               </div>
               <footer>
                 <a
-                  href="#contato"
+                  href="https://api.whatsapp.com/send/?phone=556992712747&text=Quero+agendar+uma+demonstra%C3%A7%C3%A3o+do+CEConnect&type=phone_number&app_absent=0"
+                  target="_blank"
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-[14.5px] font-bold shadow-lg shadow-emerald-bright/30 hover:bg-light-surface transition-colors"
                 >
                   <span>
@@ -425,7 +427,8 @@ export function PricingSection() {
             </div>
             <footer>
               <a
-                href="#contato"
+                href="https://api.whatsapp.com/send/?phone=556992712747&text=Quero+agendar+uma+demonstra%C3%A7%C3%A3o+do+CEConnect&type=phone_number&app_absent=0"
+                target="_blank"
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-navy text-on-navy font-label text-[14px] font-semibold hover:bg-navy-elevated transition-colors"
               >
                 <span>

@@ -4,7 +4,7 @@ export function MonitoringSection() {
   return (
     <section
       id="gestao-monitoramento"
-      className="relative overflow-hidden bg-navy text-on-navy py-section-lg"
+      className="relative scroll-mt-20 overflow-hidden bg-navy text-on-navy py-section-lg"
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.14]"

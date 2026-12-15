@@ -33,7 +33,7 @@ export function SiteHeader() {
             </span>
           </a>
           <a
-            href="#como-funciona"
+            href="#gestao-monitoramento"
             className="font-label text-label-lg text-on-navy-muted hover:text-on-navy transition-colors duration-state-change"
           >
             <span data-design-text-token="label-lg">
@@ -59,7 +59,8 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-gutter-sm shrink-0">
           <a
-            href="#contato"
+            href="https://crm.connectjipa.com/"
+            target="_blank"
             data-component-id="button-secondary-sm"
             data-component-type="button"
             data-component-variant="secondary"
@@ -70,10 +71,11 @@ export function SiteHeader() {
             </span>
           </a>
           <a
-            href="#contato"
+            href="https://api.whatsapp.com/send/?phone=556992712747&text=Quero+agendar+uma+demonstra%C3%A7%C3%A3o+do+CEConnect&type=phone_number&app_absent=0"
             data-component-id="button-with-icon-sm"
             data-component-type="button"
             data-component-variant="with-icon"
+            target="_blank"
             className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">

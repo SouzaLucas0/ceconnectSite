@@ -97,6 +97,7 @@ export default function LandingPage({ children }: LandingPageProps) {
 
   useEffect(() => {
     let sending = false;
+    let scrollAnimationFrame = 0;
     const history: Array<{ role: "user" | "assistant"; content: string }> = [
       { role: "assistant", content: "Olá, qual a sua dúvida em relação aos agentes de IA do CEConnect?" },
     ];
@@ -188,8 +189,57 @@ export default function LandingPage({ children }: LandingPageProps) {
       }
     };
 
+    const scrollToAnchor = (top: number) => {
+      if (scrollAnimationFrame) cancelAnimationFrame(scrollAnimationFrame);
+
+      const startY = window.scrollY;
+      const distance = top - startY;
+      const startTime = performance.now();
+      const duration = 700;
+
+      const animate = (now: number) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
+        window.scrollTo(0, startY + distance * easedProgress);
+
+        if (progress < 1) {
+          scrollAnimationFrame = requestAnimationFrame(animate);
+        }
+      };
+
+      scrollAnimationFrame = requestAnimationFrame(animate);
+    };
+
     const handleClick = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return;
+
+      const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (
+        anchor &&
+        event.button === 0 &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.shiftKey &&
+        !event.altKey &&
+        (!anchor.target || anchor.target === "_self") &&
+        !anchor.hasAttribute("download")
+      ) {
+        const hash = anchor.getAttribute("href") || "";
+        const target = hash === "#" ? null : document.getElementById(hash.slice(1));
+
+        if (hash === "#" || target) {
+          event.preventDefault();
+          if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+
+          const targetTop = target
+            ? target.getBoundingClientRect().top +
+              window.scrollY -
+              Number.parseFloat(window.getComputedStyle(target).scrollMarginTop || "0")
+            : 0;
+          scrollToAnchor(targetTop);
+          return;
+        }
+      }
 
       if (event.target.closest("#ce-chat-send")) {
         const input = document.getElementById("ce-chat-input") as HTMLInputElement | null;
@@ -228,6 +278,7 @@ export default function LandingPage({ children }: LandingPageProps) {
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
+      if (scrollAnimationFrame) cancelAnimationFrame(scrollAnimationFrame);
       document.removeEventListener("click", handleClick);
       document.removeEventListener("keydown", handleKeyDown);
     };

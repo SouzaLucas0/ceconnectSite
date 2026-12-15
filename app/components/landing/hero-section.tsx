@@ -48,10 +48,11 @@ export function HeroSection() {
           </p>
           <div className="hero-enter-4 flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
             <a
-              href="#contato"
+              href="https://api.whatsapp.com/send/?phone=556992712747&text=Quero+agendar+uma+demonstra%C3%A7%C3%A3o+do+CEConnect&type=phone_number&app_absent=0"
               data-component-id="button-with-icon"
               data-component-type="button"
               data-component-variant="with-icon"
+              target="_blank"
               className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface"
             >
               <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
