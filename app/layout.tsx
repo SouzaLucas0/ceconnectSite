@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "CEConnect — Todo o WhatsApp da sua empresa em uma só tela",
   description:
     "O CEConnect reúne sua equipe no mesmo número, distribui conversas por filas e usa IA para responder pelo WhatsApp.",
+  icons: {
+    icon: "/favicon.ico?v=2",
+  },
 };
 
 export const viewport: Viewport = {

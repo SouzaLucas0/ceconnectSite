@@ -1,3 +1,307 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .ce-product-preview .material-symbols-outlined[class~="text-[10px]"] { font-size: 10px !important; }
+    .ce-product-preview .material-symbols-outlined[class~="text-[11px]"] { font-size: 11px !important; }
+    .ce-product-preview .material-symbols-outlined[class~="text-[12px]"] { font-size: 12px !important; }
+    .ce-product-preview .material-symbols-outlined[class~="text-[13px]"] { font-size: 13px !important; }
+    .ce-product-preview .material-symbols-outlined[class~="text-[15px]"] { font-size: 15px !important; }
+
+    @keyframes heroRevealUp {
+      0% { opacity: 0; transform: translateY(28px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes mascotGrandEntrance {
+      0% { opacity: 0; transform: scale(0.55) translateY(56px) rotate(-6deg); }
+      65% { opacity: 1; transform: scale(1.06) translateY(-10px) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+    }
+
+    @keyframes auraBurstIn {
+      0% { opacity: 0; transform: scale(0.35); }
+      60% { opacity: 1; transform: scale(1.16); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes energyRipple {
+      0% { transform: scale(0.48); opacity: 0.7; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    @keyframes pillPopIn {
+      0% { opacity: 0; transform: scale(0.35); }
+      70% { opacity: 1; transform: scale(1.08); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes sparkFloat {
+      0% { opacity: 0; transform: translateY(16px) scale(0.5); }
+      30% { opacity: 0.95; }
+      100% { opacity: 0; transform: translateY(-54px) scale(1.15); }
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.4deg); }
+      50% { transform: translateY(-6px) rotate(0.6deg); }
+    }
+
+    @keyframes smokeDriftA {
+      0%, 100% { transform: translate(0px, 0px) scale(0.95) rotate(0deg); opacity: 0.55; }
+      33% { transform: translate(16px, -20px) scale(1.1) rotate(14deg); opacity: 0.9; }
+      66% { transform: translate(-14px, -10px) scale(1.03) rotate(-10deg); opacity: 0.72; }
+    }
+
+    @keyframes smokeDriftB {
+      0%, 100% { transform: translate(0px, 0px) scale(1.04) rotate(0deg); opacity: 0.52; }
+      40% { transform: translate(-20px, -16px) scale(0.94) rotate(-16deg); opacity: 0.85; }
+      75% { transform: translate(12px, 12px) scale(1.12) rotate(12deg); opacity: 0.68; }
+    }
+
+    @keyframes smokeDriftC {
+      0%, 100% { transform: translate(0px, 0px) scale(0.92); opacity: 0.48; }
+      50% { transform: translate(10px, -24px) scale(1.14); opacity: 0.88; }
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes orbitSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes iconDriftA {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      25% { transform: translate(10px, -12px) scale(1.03); }
+      50% { transform: translate(-6px, -18px) scale(1.05); }
+      75% { transform: translate(-12px, -6px) scale(1.02); }
+    }
+
+    @keyframes iconDriftB {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      25% { transform: translate(-11px, -10px) scale(1.04); }
+      50% { transform: translate(8px, -16px) scale(1.02); }
+      75% { transform: translate(12px, -5px) scale(1.05); }
+    }
+
+    .hero-enter-1 { animation: heroRevealUp 650ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
+    .hero-enter-2 { animation: heroRevealUp 700ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both; }
+    .hero-enter-3 { animation: heroRevealUp 700ms cubic-bezier(0.22, 1, 0.36, 1) 270ms both; }
+    .hero-enter-4 { animation: heroRevealUp 700ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both; }
+    .hero-enter-5 { animation: heroRevealUp 700ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both; }
+    .hero-enter-dash { animation: heroRevealUp 850ms cubic-bezier(0.22, 1, 0.36, 1) 520ms both; }
+    .hero-mascot-enter { animation: mascotGrandEntrance 950ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+    .hero-aura-enter { animation: auraBurstIn 1050ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both; }
+
+    .pill-enter-1 { animation: pillPopIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 360ms both; }
+    .pill-enter-2 { animation: pillPopIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 440ms both; }
+    .pill-enter-3 { animation: pillPopIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 520ms both; }
+    .pill-enter-4 { animation: pillPopIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both; }
+    .pill-enter-5 { animation: pillPopIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 680ms both; }
+    .pill-enter-6 { animation: pillPopIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 760ms both; }
+
+    .animate-ripple-a { animation: energyRipple 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    .animate-ripple-b { animation: energyRipple 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite 1.8s; }
+    .animate-spark-1 { animation: sparkFloat 3.4s ease-out infinite 0.2s; }
+    .animate-spark-2 { animation: sparkFloat 4.1s ease-out infinite 1.1s; }
+    .animate-spark-3 { animation: sparkFloat 3.8s ease-out infinite 1.9s; }
+    .animate-spark-4 { animation: sparkFloat 4.4s ease-out infinite 2.6s; }
+
+    .animate-mascot { animation: mascotFloat 6.5s ease-in-out infinite; }
+    .animate-smoke-a { animation: smokeDriftA 7.5s ease-in-out infinite; }
+    .animate-smoke-b { animation: smokeDriftB 9s ease-in-out infinite; }
+    .animate-smoke-c { animation: smokeDriftC 6.5s ease-in-out infinite; }
+    .animate-orbit { animation: orbitSpin 28s linear infinite; }
+    .animate-orbit-reverse { animation: orbitSpinReverse 36s linear infinite; }
+    .animate-icon-a { animation: iconDriftA 6.8s ease-in-out infinite; }
+    .animate-icon-b { animation: iconDriftB 7.6s ease-in-out infinite 0.7s; }
+    .animate-icon-c { animation: iconDriftA 7.2s ease-in-out infinite 1.4s; }
+    .animate-icon-d { animation: iconDriftB 8s ease-in-out infinite 2.1s; }
+
+    .hero-parallax-layer {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    #hero-mascot-stage:hover .animate-orbit {
+      animation-duration: 12s;
+    }
+    #hero-mascot-stage:hover .animate-orbit-reverse {
+      animation-duration: 16s;
+    }
+
+    @keyframes frustratedJitter {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      15% { transform: translate(-2px, -2px) rotate(-1deg); }
+      20% { transform: translate(2.5px, -1px) rotate(1.1deg); }
+      25% { transform: translate(-2px, 1px) rotate(-0.8deg); }
+      30% { transform: translate(1.5px, 0px) rotate(0.6deg); }
+      38% { transform: translate(0px, 3px) rotate(-0.4deg); }
+      65% { transform: translate(0px, 3px) rotate(-0.4deg); }
+      75% { transform: translate(-1.5px, -1px) rotate(-0.9deg); }
+      80% { transform: translate(1.5px, -1.5px) rotate(0.9deg); }
+      88% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+
+    @keyframes stressAuraPulse {
+      0%, 100% { transform: scale(0.94); opacity: 0.45; }
+      50% { transform: scale(1.06); opacity: 0.85; }
+    }
+
+    @keyframes stressBobA {
+      0%, 100% { transform: translate(0px, 0px) rotate(-3deg) scale(1); }
+      50% { transform: translate(4px, -9px) rotate(3deg) scale(1.05); }
+    }
+
+    @keyframes stressBobB {
+      0%, 100% { transform: translate(0px, 0px) rotate(2deg); opacity: 0.85; }
+      45% { transform: translate(-5px, -8px) rotate(-4deg); opacity: 1; }
+      75% { transform: translate(3px, -3px) rotate(3deg); opacity: 0.9; }
+    }
+
+    @keyframes stressPop {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      20% { transform: scale(1.12) rotate(-6deg); }
+      40% { transform: scale(0.96) rotate(5deg); }
+      60% { transform: scale(1.06) rotate(-3deg); }
+      80% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes painRedSpread {
+      0%, 100% { transform: scale(0.92); opacity: 0.55; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .animate-frustrated { animation: frustratedJitter 4.8s ease-in-out infinite; }
+    .animate-stress-aura { animation: stressAuraPulse 3.6s ease-in-out infinite; }
+    .animate-pain-red-spread { animation: painRedSpread 3.2s ease-in-out infinite; }
+    .animate-stress-bob-a { animation: stressBobA 3.8s ease-in-out infinite; }
+    .animate-stress-bob-b { animation: stressBobB 4.4s ease-in-out infinite 0.6s; }
+    .animate-stress-pop { animation: stressPop 3.2s ease-in-out infinite 0.3s; }
+
+    @keyframes aiAuraPulse {
+      0%, 100% { transform: scale(0.97); opacity: 0.65; }
+      50% { transform: scale(1.04); opacity: 0.95; }
+    }
+
+    @keyframes aiReplyGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 101, 145, 0); border-color: rgba(0, 101, 145, 0.25); }
+      50% { box-shadow: 0 6px 18px -6px rgba(0, 101, 145, 0.25); border-color: rgba(0, 101, 145, 0.55); }
+    }
+
+    @keyframes aiChipStep {
+      0%, 100% { transform: translateY(0) scale(1); background-color: #F0EDF4; }
+      20%, 35% { transform: translateY(-2px) scale(1.03); background-color: #E6F7EF; }
+    }
+
+    @keyframes aiRouteStep {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      20%, 35% { transform: scale(1.06); opacity: 1; box-shadow: 0 4px 12px -4px rgba(0, 101, 145, 0.25); }
+    }
+
+    @keyframes aiBoltPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+
+    @keyframes aiSummaryShimmer {
+      0%, 100% { border-color: rgba(46, 55, 107, 0.8); }
+      50% { border-color: rgba(73, 191, 143, 0.6); }
+    }
+
+    .animate-ai-aura { animation: aiAuraPulse 4.5s ease-in-out infinite; }
+    .animate-ai-reply { animation: aiReplyGlow 3.6s ease-in-out infinite; }
+    .animate-ai-chip-1 { animation: aiChipStep 4.5s ease-in-out infinite 0s; }
+    .animate-ai-chip-2 { animation: aiChipStep 4.5s ease-in-out infinite 1.5s; }
+    .animate-ai-chip-3 { animation: aiChipStep 4.5s ease-in-out infinite 3s; }
+    .animate-ai-route-1 { animation: aiRouteStep 4.5s ease-in-out infinite 0s; }
+    .animate-ai-route-2 { animation: aiRouteStep 4.5s ease-in-out infinite 1.5s; }
+    .animate-ai-route-3 { animation: aiRouteStep 4.5s ease-in-out infinite 3s; }
+    .animate-ai-bolt { animation: aiBoltPulse 2.4s ease-in-out infinite; }
+    .animate-ai-summary { animation: aiSummaryShimmer 3.2s ease-in-out infinite; }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .flow-line-animated {
+      animation: flowDash 1s linear infinite;
+    }
+
+    @keyframes ceSparkDraw {
+      0% { stroke-dashoffset: 100; opacity: 0.3; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+
+    @keyframes ceDonutEnter {
+      0% { opacity: 0; transform: scale(0.68) rotate(-150deg); }
+      70% { opacity: 1; transform: scale(1.04) rotate(-84deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-90deg); }
+    }
+
+    @keyframes cePieEnter {
+      0% { opacity: 0; transform: scale(0.68) rotate(-65deg); }
+      70% { opacity: 1; transform: scale(1.04) rotate(0deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+    }
+
+    @keyframes ceChartCardUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    #ce-live-dashboard.ce-charts-animate .ce-spark-path {
+      animation: ceSparkDraw 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--ce-delay, 0ms);
+    }
+
+    #ce-live-dashboard.ce-charts-animate .ce-donut-enter {
+      animation: ceDonutEnter 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--ce-delay, 0ms);
+    }
+
+    #ce-live-dashboard.ce-charts-animate .ce-pie-enter {
+      animation: cePieEnter 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--ce-delay, 0ms);
+    }
+
+    #ce-live-dashboard.ce-charts-animate .ce-chart-card {
+      animation: ceChartCardUp 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--ce-delay, 0ms);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-ai-aura,
+      .animate-ai-reply,
+      .animate-ai-chip-1,
+      .animate-ai-chip-2,
+      .animate-ai-chip-3,
+      .animate-ai-route-1,
+      .animate-ai-route-2,
+      .animate-ai-route-3,
+      .animate-ai-bolt,
+      .animate-ai-summary,
+      .flow-line-animated,
+      #ce-live-dashboard.ce-charts-animate .ce-spark-path,
+      #ce-live-dashboard.ce-charts-animate .ce-donut-enter,
+      #ce-live-dashboard.ce-charts-animate .ce-pie-enter,
+      #ce-live-dashboard.ce-charts-animate .ce-chart-card {
+        animation: none !important;
+      }
+    }

@@ -1,0 +1,11 @@
+export { AiAgentsSection } from "./ai-agents-section";
+export { AutomationSection } from "./automation-section";
+export { DemoCtaSection } from "./demo-cta-section";
+export { FaqSection } from "./faq-section";
+export { HeroSection } from "./hero-section";
+export { MonitoringSection } from "./monitoring-section";
+export { PricingSection } from "./pricing-section";
+export { QualitiesSection } from "./qualities-section";
+export { ResourcesSection } from "./resources-section";
+export { SimulationSection } from "./simulation-section";
+export { TestimonialsSection } from "./testimonials-section";

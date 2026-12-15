@@ -1,32 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  AiAgentsSection,
-  AutomationSection,
-  DemoCtaSection,
-  FaqSection,
-  HeroSection,
-  MonitoringSection,
-  PricingSection,
-  QualitiesSection,
-  ResourcesSection,
-  SimulationSection,
-  SiteFooter,
-  SiteHeader,
-  SiteMain,
-  TestimonialsSection,
-  type LandingElement,
-  type LandingSections,
-} from "./components/landing-sections";
+import type { ReactNode } from "react";
+import { initializeLandingInteractions } from "./components/landing/initialize-landing-interactions";
 
 type LandingPageProps = {
-  header: LandingElement;
-  main: LandingElement;
-  sections: LandingSections;
-  footer: LandingElement;
-  styles: string;
-  scripts: string[];
+  children: ReactNode;
 };
 
 type CookieConsent = "unknown" | "accepted" | "rejected";
@@ -80,7 +59,7 @@ function CookieBanner({
   );
 }
 
-export default function LandingPage({ header, main, sections, footer, styles, scripts }: LandingPageProps) {
+export default function LandingPage({ children }: LandingPageProps) {
   const [consent, setConsent] = useState<CookieConsent>("unknown");
 
   useEffect(() => {
@@ -257,13 +236,8 @@ export default function LandingPage({ header, main, sections, footer, styles, sc
   useEffect(() => {
     if (document.documentElement.dataset.ceconnectScriptsLoaded === "true") return;
     document.documentElement.dataset.ceconnectScriptsLoaded = "true";
-
-    scripts.forEach((content) => {
-      const script = document.createElement("script");
-      script.textContent = content;
-      document.body.appendChild(script);
-    });
-  }, [scripts]);
+    initializeLandingInteractions();
+  }, []);
 
   const chooseConsent = (choice: "accepted" | "rejected") => {
     const secure = window.location.protocol === "https:" ? "; Secure" : "";
@@ -272,26 +246,9 @@ export default function LandingPage({ header, main, sections, footer, styles, sc
   };
 
   return (
-    <div>
-      <style dangerouslySetInnerHTML={{ __html: styles }} />
-      <div className="bg-[#F3F8FF] text-light-on-surface font-body antialiased">
-        <SiteHeader element={header} />
-        <SiteMain element={main}>
-          <HeroSection element={sections.hero} />
-          <ResourcesSection element={sections.resources} />
-          <QualitiesSection element={sections.qualities} />
-          <DemoCtaSection element={sections.demoCta} />
-          <AiAgentsSection element={sections.aiAgents} />
-          <SimulationSection element={sections.simulation} />
-          <AutomationSection element={sections.automation} />
-          <MonitoringSection element={sections.monitoring} />
-          <TestimonialsSection element={sections.testimonials} />
-          <PricingSection element={sections.pricing} />
-          <FaqSection element={sections.faq} />
-        </SiteMain>
-        <SiteFooter element={footer} />
-      </div>
+    <>
+      {children}
       <CookieBanner consent={consent} onChoose={chooseConsent} />
-    </div>
+    </>
   );
 }

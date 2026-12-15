@@ -6,6 +6,59 @@ const CONSENT_COOKIE = "ceconnect_cookie_consent";
 const MAX_BODY_BYTES = 64 * 1024;
 const MAX_MESSAGE_LENGTH = 2_000;
 const MAX_TOTAL_MESSAGE_LENGTH = 12_000;
+const MESSAGE_COUNT_COOKIE = "ceconnect_chat_message_count";
+const MESSAGE_LIMIT = 50;
+const MESSAGE_WINDOW_MS = 24 * 60 * 60 * 1_000;
+
+type MessageQuota = {
+  count: number;
+  resetAt: number;
+};
+
+function readMessageQuota(cookieValue: string | undefined): MessageQuota {
+  const now = Date.now();
+  const newWindow = { count: 0, resetAt: now + MESSAGE_WINDOW_MS };
+  const [countValue, resetAtValue, extra] = cookieValue?.split(".") ?? [];
+
+  if (
+    extra !== undefined ||
+    !/^\d+$/.test(countValue ?? "") ||
+    !/^\d+$/.test(resetAtValue ?? "")
+  ) {
+    return newWindow;
+  }
+
+  const count = Number(countValue);
+  const resetAt = Number(resetAtValue);
+  if (
+    !Number.isSafeInteger(count) ||
+    !Number.isSafeInteger(resetAt) ||
+    resetAt <= now ||
+    resetAt > now + MESSAGE_WINDOW_MS
+  ) {
+    return newWindow;
+  }
+
+  return { count: Math.min(count, MESSAGE_LIMIT), resetAt };
+}
+
+function createCountedResponse(
+  request: NextRequest,
+  payload: { error?: string; reply?: string },
+  status: number,
+  count: number,
+  resetAt: number,
+) {
+  const response = NextResponse.json(payload, { status });
+  response.cookies.set(MESSAGE_COUNT_COOKIE, `${count}.${resetAt}`, {
+    expires: new Date(resetAt),
+    httpOnly: true,
+    path: "/",
+    sameSite: "lax",
+    secure: request.nextUrl.protocol === "https:",
+  });
+  return response;
+}
 
 const defaultSystemMessage = `
 Você é o assistente virtual da CEConnect. Converse em português brasileiro de forma natural, cordial e objetiva, adaptando o tom ao usuário. Use o contexto da conversa, evite respostas mecânicas e faça no máximo uma pergunta de esclarecimento por vez.
@@ -14,7 +67,15 @@ Não invente informações sobre produtos, preços, prazos ou capacidades. Se n�
 
 Seja transparente: nunca afirme nem sugira que é humano ou que tem experiências pessoais. Se perguntarem, informe com naturalidade que você é um assistente virtual da CEConnect. Prefira respostas concisas; use listas ou emojis somente quando forem úteis ou solicitados.
 `.trim();
-const systemMessage = process.env.CECONNECT_SYSTEM_PROMPT?.trim() || defaultSystemMessage;
+const confirmedProductContext = `
+Informações confirmadas sobre o CEConnect:
+- Sim, o atendimento pode ser transferido da IA para um vendedor ou atendente humano sem perder o histórico completo da conversa.
+- A pessoa que assume recebe o contexto da conversa para continuar de onde parou, sem pedir ao cliente que recomece.
+- Ao responder sobre essa funcionalidade, confirme isso diretamente; não diga que não sabe nem ofereça encaminhar a dúvida para a equipe.
+- Este chat responde dúvidas sobre o produto, mas não executa transferências. Não afirme que realizou uma transferência.
+`.trim();
+const configuredSystemMessage = process.env.CECONNECT_SYSTEM_PROMPT?.trim() || defaultSystemMessage;
+const systemMessage = `${configuredSystemMessage}\n\n${confirmedProductContext}`;
 
 class RequestBodyError extends Error {
   constructor(
@@ -116,11 +177,23 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "As mensagens estão vazias ou excedem os limites permitidos." }, { status: 400 });
   }
 
+  const quota = readMessageQuota(request.cookies.get(MESSAGE_COUNT_COOKIE)?.value);
+  if (quota.count >= MESSAGE_LIMIT) {
+    return NextResponse.json(
+      {
+        error:
+          "Você atingiu o limite de 50 mensagens. Ele será renovado 24 horas após sua primeira mensagem desta janela.",
+      },
+      { status: 429 },
+    );
+  }
+
   const openAiApiKey = process.env.OPENAI_API_KEY;
   if (!openAiApiKey) {
     return NextResponse.json({ error: "O serviço de chat não está configurado." }, { status: 503 });
   }
 
+  const nextCount = quota.count + 1;
   let openAiResponse: Response;
   try {
     openAiResponse = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -140,15 +213,24 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error("Falha ao chamar o provedor do chat.", error);
-    return NextResponse.json(
+    return createCountedResponse(
+      request,
       { error: "Não foi possível conectar ao assistente. Tente novamente mais tarde." },
-      { status: 502 },
+      502,
+      nextCount,
+      quota.resetAt,
     );
   }
 
   if (!openAiResponse.ok) {
     console.error("O provedor do chat retornou HTTP", openAiResponse.status);
-    return NextResponse.json({ error: "O assistente está temporariamente indisponível." }, { status: 502 });
+    return createCountedResponse(
+      request,
+      { error: "O assistente está temporariamente indisponível." },
+      502,
+      nextCount,
+      quota.resetAt,
+    );
   }
 
   let result: { choices?: Array<{ message?: { content?: string } }> };
@@ -156,14 +238,26 @@ export async function POST(request: NextRequest) {
     result = (await openAiResponse.json()) as { choices?: Array<{ message?: { content?: string } }> };
   } catch (error) {
     console.error("Não foi possível ler a resposta do provedor do chat.", error);
-    return NextResponse.json({ error: "O assistente não retornou uma resposta válida." }, { status: 502 });
+    return createCountedResponse(
+      request,
+      { error: "O assistente não retornou uma resposta válida." },
+      502,
+      nextCount,
+      quota.resetAt,
+    );
   }
 
   const reply = result.choices?.[0]?.message?.content;
   if (typeof reply !== "string" || !reply.trim()) {
     console.error("O provedor do chat retornou uma resposta vazia ou inválida.");
-    return NextResponse.json({ error: "O assistente não retornou uma resposta válida." }, { status: 502 });
+    return createCountedResponse(
+      request,
+      { error: "O assistente não retornou uma resposta válida." },
+      502,
+      nextCount,
+      quota.resetAt,
+    );
   }
 
-  return NextResponse.json({ reply });
+  return createCountedResponse(request, { reply }, 200, nextCount, quota.resetAt);
 }
