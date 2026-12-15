@@ -1,9 +1,30 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import {
+  AiAgentsSection,
+  AutomationSection,
+  DemoCtaSection,
+  FaqSection,
+  HeroSection,
+  MonitoringSection,
+  PricingSection,
+  QualitiesSection,
+  ResourcesSection,
+  SimulationSection,
+  SiteFooter,
+  SiteHeader,
+  SiteMain,
+  TestimonialsSection,
+  type LandingElement,
+  type LandingSections,
+} from "./components/landing-sections";
 
 type LandingPageProps = {
-  markup: string;
+  header: LandingElement;
+  main: LandingElement;
+  sections: LandingSections;
+  footer: LandingElement;
   styles: string;
   scripts: string[];
 };
@@ -59,10 +80,8 @@ function CookieBanner({
   );
 }
 
-export default function LandingPage({ markup, styles, scripts }: LandingPageProps) {
+export default function LandingPage({ header, main, sections, footer, styles, scripts }: LandingPageProps) {
   const [consent, setConsent] = useState<CookieConsent>("unknown");
-  const markupHtml = useMemo(() => ({ __html: markup }), [markup]);
-  const stylesHtml = useMemo(() => ({ __html: styles }), [styles]);
 
   useEffect(() => {
     const savedConsent = document.cookie
@@ -249,11 +268,24 @@ export default function LandingPage({ markup, styles, scripts }: LandingPageProp
 
   return (
     <div>
-      <style dangerouslySetInnerHTML={stylesHtml} />
-      <div
-        className="bg-[#F3F8FF] text-light-on-surface font-body antialiased"
-        dangerouslySetInnerHTML={markupHtml}
-      />
+      <style dangerouslySetInnerHTML={{ __html: styles }} />
+      <div className="bg-[#F3F8FF] text-light-on-surface font-body antialiased">
+        <SiteHeader element={header} />
+        <SiteMain element={main}>
+          <HeroSection element={sections.hero} />
+          <ResourcesSection element={sections.resources} />
+          <QualitiesSection element={sections.qualities} />
+          <DemoCtaSection element={sections.demoCta} />
+          <AiAgentsSection element={sections.aiAgents} />
+          <SimulationSection element={sections.simulation} />
+          <AutomationSection element={sections.automation} />
+          <MonitoringSection element={sections.monitoring} />
+          <TestimonialsSection element={sections.testimonials} />
+          <PricingSection element={sections.pricing} />
+          <FaqSection element={sections.faq} />
+        </SiteMain>
+        <SiteFooter element={footer} />
+      </div>
       <CookieBanner consent={consent} onChoose={chooseConsent} />
     </div>
   );

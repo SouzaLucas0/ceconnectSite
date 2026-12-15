@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import type { CSSProperties } from "react";
 import LandingPage from "./landing-page";
+import type { LandingElement, LandingSections } from "./components/landing-sections";
+
+type ParsedElement = LandingElement & { tagName: string };
 
 function extractRequiredMatch(source: string, pattern: RegExp, label: string): string {
   const value = pattern.exec(source)?.[1];
@@ -8,6 +12,106 @@ function extractRequiredMatch(source: string, pattern: RegExp, label: string): s
     throw new Error(`Não foi possível carregar ${label} de code.html.`);
   }
   return value;
+}
+
+function splitTopLevelElements(markup: string): ParsedElement[] {
+  const elements: ParsedElement[] = [];
+  const tokens = /<!--[\s\S]*?-->|<![^>]*>|<\/?([a-z][\w:-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
+  const voidElements = new Set([
+    "area",
+    "base",
+    "br",
+    "col",
+    "embed",
+    "hr",
+    "img",
+    "input",
+    "link",
+    "meta",
+    "param",
+    "source",
+    "track",
+    "wbr",
+  ]);
+  const stack: string[] = [];
+  let openingTag = "";
+  let openingTagEnd = -1;
+
+  const addElement = (innerEnd: number) => {
+    const attribute = (name: string) => {
+      const match = new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(openingTag);
+      return match?.[1] ?? match?.[2] ?? match?.[3];
+    };
+    const styleText = attribute("style");
+    const style = styleText
+      ? Object.fromEntries(
+          styleText
+            .split(";")
+            .map((declaration) => declaration.trim())
+            .filter(Boolean)
+            .map((declaration) => {
+              const separator = declaration.indexOf(":");
+              const property = declaration.slice(0, separator).trim();
+              const value = declaration.slice(separator + 1).trim();
+              const key = property.startsWith("--")
+                ? property
+                : property.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+              return [key, value];
+            }),
+        ) as CSSProperties
+      : undefined;
+
+    const tagName = /^<([a-z][\w:-]*)\b/i.exec(openingTag)?.[1]?.toLowerCase();
+    if (!tagName) throw new Error("Não foi possível identificar um elemento de code.html.");
+
+    elements.push({
+      tagName,
+      id: attribute("id"),
+      className: attribute("class"),
+      style,
+      content: markup.slice(openingTagEnd, innerEnd),
+    });
+    openingTag = "";
+    openingTagEnd = -1;
+  };
+
+  for (const token of markup.matchAll(tokens)) {
+    const value = token[0];
+    const tagName = token[1]?.toLowerCase();
+    if (!tagName) continue;
+
+    if (value.startsWith("</")) {
+      if (stack.length === 0) continue;
+      stack.pop();
+      if (stack.length === 0) addElement(token.index!);
+      continue;
+    }
+
+    if (stack.length === 0) {
+      openingTag = value;
+      openingTagEnd = token.index! + value.length;
+    }
+
+    if (voidElements.has(tagName) || value.endsWith("/>")) {
+      if (stack.length === 0) addElement(token.index! + value.length);
+    } else {
+      stack.push(tagName);
+    }
+  }
+
+  if (stack.length > 0) {
+    throw new Error("Não foi possível separar as seções de code.html.");
+  }
+
+  return elements;
+}
+
+function requireElement(elements: ParsedElement[], tagName: string, id?: string) {
+  const element = elements.find((candidate) => {
+    return candidate.tagName === tagName && (!id || candidate.id === id);
+  });
+  if (!element) throw new Error(`Não foi possível carregar ${id ?? tagName} de code.html.`);
+  return element;
 }
 
 const source = readFileSync(path.join(process.cwd(), "code.html"), "utf8");
@@ -26,12 +130,36 @@ const pageScripts = scripts
   )
   .map(({ content }) => content);
 
-const markup = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+const bodyMarkup = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+const bodyElements = splitTopLevelElements(bodyMarkup);
+const header = requireElement(bodyElements, "header");
+const main = requireElement(bodyElements, "main");
+const footer = requireElement(bodyElements, "footer", "contato");
+const sectionElements = splitTopLevelElements(main.content);
+const hero = sectionElements.find((element) => !element.id);
+if (!hero) throw new Error("Não foi possível carregar a seção principal de code.html.");
+
+const sections: LandingSections = {
+  hero,
+  resources: requireElement(sectionElements, "section", "recursos"),
+  qualities: requireElement(sectionElements, "section", "qualidades"),
+  demoCta: requireElement(sectionElements, "section", "cta-demo"),
+  aiAgents: requireElement(sectionElements, "section", "agentes-ia"),
+  simulation: requireElement(sectionElements, "section", "simulacao"),
+  automation: requireElement(sectionElements, "section", "automacao"),
+  monitoring: requireElement(sectionElements, "section", "gestao-monitoramento"),
+  testimonials: requireElement(sectionElements, "section", "depoimentos"),
+  pricing: requireElement(sectionElements, "section", "planos"),
+  faq: requireElement(sectionElements, "section", "duvidas"),
+};
 
 export default function Home() {
   return (
     <LandingPage
-      markup={markup}
+      header={header}
+      main={main}
+      sections={sections}
+      footer={footer}
       styles={styles}
       scripts={pageScripts}
     />
