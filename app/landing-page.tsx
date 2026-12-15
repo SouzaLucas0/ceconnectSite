@@ -117,13 +117,6 @@ export default function LandingPage({ header, main, sections, footer, styles, sc
   }, [consent]);
 
   useEffect(() => {
-    const composer = document.getElementById("ce-chat-form");
-    const input = document.getElementById("ce-chat-input") as HTMLInputElement | null;
-    const messages = document.getElementById("ce-chat-messages");
-    const sendButton = document.getElementById("ce-chat-send") as HTMLButtonElement | null;
-    const focusButton = document.getElementById("ce-focus-chat-btn");
-    if (!composer || !input || !messages) return;
-
     let sending = false;
     const history: Array<{ role: "user" | "assistant"; content: string }> = [
       { role: "assistant", content: "Olá, qual a sua dúvida em relação aos agentes de IA do CEConnect?" },
@@ -133,6 +126,9 @@ export default function LandingPage({ header, main, sections, footer, styles, sc
       document.cookie.split(";").some((cookie) => cookie.trim() === `${CONSENT_COOKIE}=accepted`);
 
     const appendMessage = (text: string, fromUser: boolean) => {
+      const messages = document.getElementById("ce-chat-messages");
+      if (!messages) return;
+
       const row = document.createElement("div");
       row.className = fromUser
         ? "self-end flex items-start gap-2 max-w-[85%]"
@@ -161,13 +157,16 @@ export default function LandingPage({ header, main, sections, footer, styles, sc
     };
 
     const submitMessage = async (value: string) => {
+      const input = document.getElementById("ce-chat-input") as HTMLInputElement | null;
+      const messages = document.getElementById("ce-chat-messages");
       const text = value.trim();
-      if (!text || sending || !hasConsent()) return;
+      if (!input || !messages || !text || sending || !hasConsent()) return;
 
       sending = true;
       input.value = "";
       appendMessage(text, true);
       history.push({ role: "user", content: text });
+      const sendButton = document.getElementById("ce-chat-send") as HTMLButtonElement | null;
       if (sendButton) sendButton.disabled = true;
 
       const typing = document.createElement("div");
@@ -205,47 +204,53 @@ export default function LandingPage({ header, main, sections, footer, styles, sc
       } finally {
         typing.remove();
         sending = false;
-        if (sendButton) sendButton.disabled = !hasConsent();
+        const currentSendButton = document.getElementById("ce-chat-send") as HTMLButtonElement | null;
+        if (currentSendButton) currentSendButton.disabled = !hasConsent();
       }
     };
 
-    const handleSendClick = () => {
-      void submitMessage(input.value);
+    const handleClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+
+      if (event.target.closest("#ce-chat-send")) {
+        const input = document.getElementById("ce-chat-input") as HTMLInputElement | null;
+        if (input) void submitMessage(input.value);
+        return;
+      }
+
+      const quickPrompt = event.target.closest<HTMLButtonElement>(
+        ".ce-quick-prompt[data-prompt]",
+      );
+      if (quickPrompt?.dataset.prompt) {
+        void submitMessage(quickPrompt.dataset.prompt);
+        return;
+      }
+
+      if (event.target.closest("#ce-focus-chat-btn")) {
+        const input = document.getElementById("ce-chat-input") as HTMLInputElement | null;
+        input?.scrollIntoView({ behavior: "smooth", block: "center" });
+        window.setTimeout(() => input?.focus(), 220);
+      }
     };
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Enter" && !event.shiftKey) {
+      if (
+        event.target instanceof HTMLInputElement &&
+        event.target.id === "ce-chat-input" &&
+        event.key === "Enter" &&
+        !event.shiftKey
+      ) {
         event.preventDefault();
-        void submitMessage(input.value);
+        void submitMessage(event.target.value);
       }
     };
 
-    input.addEventListener("keydown", handleKeyDown);
-    sendButton?.addEventListener("click", handleSendClick);
-
-    const quickPromptButtons = document.querySelectorAll<HTMLButtonElement>(
-      ".ce-quick-prompt[data-prompt]",
-    );
-    const quickPromptHandlers = new Map<HTMLButtonElement, () => void>();
-    quickPromptButtons.forEach((button) => {
-      const handleClick = () => {
-        const prompt = button.dataset.prompt;
-        if (prompt) void submitMessage(prompt);
-      };
-      quickPromptHandlers.set(button, handleClick);
-      button.addEventListener("click", handleClick);
-    });
-
-    const handleFocusClick = () => {
-      input.scrollIntoView({ behavior: "smooth", block: "center" });
-      window.setTimeout(() => input.focus(), 220);
-    };
-    focusButton?.addEventListener("click", handleFocusClick);
+    document.addEventListener("click", handleClick);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      input.removeEventListener("keydown", handleKeyDown);
-      sendButton?.removeEventListener("click", handleSendClick);
-      quickPromptHandlers.forEach((handler, button) => button.removeEventListener("click", handler));
-      focusButton?.removeEventListener("click", handleFocusClick);
+      document.removeEventListener("click", handleClick);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 

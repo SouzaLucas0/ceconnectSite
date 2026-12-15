@@ -132,9 +132,19 @@ const pageScripts = scripts
 
 const bodyMarkup = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
 const bodyElements = splitTopLevelElements(bodyMarkup);
-const header = requireElement(bodyElements, "header");
-const main = requireElement(bodyElements, "main");
-const footer = requireElement(bodyElements, "footer", "contato");
+const pageContainer = bodyElements.find((element) => {
+  if (element.tagName !== "div") return false;
+  const children = splitTopLevelElements(element.content);
+  return ["header", "main", "footer"].every((tagName) =>
+    children.some((child) => child.tagName === tagName),
+  );
+});
+if (!pageContainer) throw new Error("Não foi possível carregar o contêiner principal de code.html.");
+
+const pageElements = splitTopLevelElements(pageContainer.content);
+const header = requireElement(pageElements, "header");
+const main = requireElement(pageElements, "main");
+const footer = requireElement(pageElements, "footer", "contato");
 const sectionElements = splitTopLevelElements(main.content);
 const hero = sectionElements.find((element) => !element.id);
 if (!hero) throw new Error("Não foi possível carregar a seção principal de code.html.");
