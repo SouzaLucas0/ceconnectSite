@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import Clarity from "@microsoft/clarity";
 import { initializeLandingInteractions } from "./components/landing/initialize-landing-interactions";
 
 type LandingPageProps = {
@@ -11,6 +12,7 @@ type LandingPageProps = {
 type CookieConsent = "unknown" | "accepted" | "rejected";
 
 const CONSENT_COOKIE = "ceconnect_cookie_consent";
+const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
 
 function CookieBanner({
   consent,
@@ -30,11 +32,11 @@ function CookieBanner({
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <p className="font-label text-[14px] font-semibold">
-            Usamos cookies para personalizar conteúdos e melhorar sua experiência no site
+            Usamos cookies e o Microsoft Clarity para analisar a navegação com mapas de calor e gravações de sessão, ajudando a melhorar sua experiência no site.
           </p>
           {consent === "rejected" && (
             <p className="mt-1 text-[13px] text-on-navy-muted">
-              Cookies recusados. O chat permanece bloqueado enquanto você não aceitar.
+              Cookies recusados. O Clarity e o chat permanecem bloqueados enquanto você não aceitar.
             </p>
           )}
         </div>
@@ -73,6 +75,17 @@ export default function LandingPage({ children }: LandingPageProps) {
       setConsent(savedConsent);
     }
   }, []);
+
+  useEffect(() => {
+    if (consent !== "accepted") return;
+    if (!CLARITY_PROJECT_ID) {
+      console.error("Microsoft Clarity não iniciado: configure NEXT_PUBLIC_CLARITY_PROJECT_ID.");
+      return;
+    }
+
+    Clarity.init(CLARITY_PROJECT_ID);
+    Clarity.consentV2({ ad_Storage: "denied", analytics_Storage: "granted" });
+  }, [consent]);
 
   useEffect(() => {
     const chatEnabled = consent === "accepted";

@@ -1,12 +1,18 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useState, type CSSProperties } from "react";
 
 export function PricingSection() {
+  const [isAiModalOpen, setIsAiModalOpen] = useState(false);
+  const [includesAi, setIncludesAi] = useState<boolean | null>(null);
+
   return (
-    <section
-      id="planos"
-      className="relative overflow-hidden bg-[#F3F8FF] py-section-lg"
-      style={{backgroundImage: "radial-gradient(rgba(11, 19, 59, 0.055) 1px, transparent 1px)", backgroundSize: "24px 24px"} as CSSProperties}
-    >
+    <>
+      <section
+        id="planos"
+        className="relative overflow-hidden bg-[#F3F8FF] py-section-lg"
+        style={{backgroundImage: "radial-gradient(rgba(11, 19, 59, 0.055) 1px, transparent 1px)", backgroundSize: "24px 24px"} as CSSProperties}
+      >
       <div
         className="pointer-events-none absolute top-[18%] left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full bg-gradient-to-r from-emerald/15 via-light-secondary/15 to-emerald/15 blur-[120px]"
         aria-hidden="true"
@@ -78,7 +84,7 @@ export function PricingSection() {
                   data-design-text-token="title-lg"
                   className="font-headline text-[24px] font-bold text-navy pt-1"
                 >
-                  {"Essencial"}
+                  {"Bronze"}
                 </h3>
                 <p className="font-body text-[13.5px] text-light-on-surface-variant leading-snug">
                   {"Para quem está começando a organizar o atendimento."}
@@ -90,7 +96,7 @@ export function PricingSection() {
                     className="font-headline text-[40px] leading-none font-bold text-navy tabular-nums"
                     data-price-essencial=""
                   >
-                    {"R$ 197"}
+                    {"R$ 239,60"}
                   </span>
                   <span className="font-body text-[13px] text-light-on-surface-variant">
                     {"/mês"}
@@ -109,7 +115,7 @@ export function PricingSection() {
                     {"check_circle"}
                   </span>
                   <span className="font-body text-[14px] text-light-on-surface">
-                    {"1 número de WhatsApp"}
+                    {"01 número de WhatsApp"}
                   </span>
                 </li>
                 <li className="flex items-center gap-2.5">
@@ -120,7 +126,7 @@ export function PricingSection() {
                     {"check_circle"}
                   </span>
                   <span className="font-body text-[14px] text-light-on-surface">
-                    {"Até 3 atendentes"}
+                    {"Até 03 atendentes"}
                   </span>
                 </li>
                 <li className="flex items-center gap-2.5">
@@ -160,7 +166,7 @@ export function PricingSection() {
             </div>
             <footer>
               <a
-                href="https://api.whatsapp.com/send/?phone=556992712747&text=Quero+agendar+uma+demonstra%C3%A7%C3%A3o+do+CEConnect&type=phone_number&app_absent=0"
+                href="https://api.whatsapp.com/send/?phone=556992712747&text=Quero+agendar+uma+demonstra%C3%A7%C3%A3o+do+plano+Bronze+do+CEConnect&type=phone_number&app_absent=0"
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-light-surface text-navy border border-light-outline-variant font-label text-[14px] font-semibold hover:bg-light-surface-container-low transition-colors"
                 target="_blank"
               >
@@ -197,7 +203,7 @@ export function PricingSection() {
                         aria-hidden="true"
                       ></span>
                       <span>
-                        {"IA 24h Ativa"}
+                        {"Upgrade opcional com IA"}
                       </span>
                     </span>
                   </div>
@@ -205,10 +211,10 @@ export function PricingSection() {
                     data-design-text-token="title-lg"
                     className="font-headline text-[26px] font-bold text-on-navy pt-1"
                   >
-                    {"Profissional"}
+                    {"Prata"}
                   </h3>
                   <p className="font-body text-[13.5px] text-on-navy-muted leading-snug">
-                    {"Equipe completa com IA atendendo 24 horas."}
+                    {"Para quem já está mais avançado no atendimento."}
                   </p>
                 </header>
                 <div className="flex flex-col gap-3 pb-5 border-b border-dark-outline-variant">
@@ -218,18 +224,12 @@ export function PricingSection() {
                         className="font-headline text-[44px] leading-none font-bold text-on-navy tabular-nums"
                         data-price-pro=""
                       >
-                        {"R$ 597"}
+                        {"R$ 339,40"}
                       </span>
                       <span className="font-body text-[13px] text-on-navy-muted">
                         {"/mês"}
                       </span>
                     </div>
-                    <span
-                      id="pro-savings-tag"
-                      className="hidden px-2.5 py-0.5 rounded-full bg-emerald-bright/20 text-emerald-bright font-label text-[11px] font-semibold"
-                    >
-                      {"Economize R$ 1.440/ano"}
-                    </span>
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
                     <div
@@ -257,7 +257,7 @@ export function PricingSection() {
                       {"check_circle"}
                     </span>
                     <span className="font-body text-[14px] text-on-navy">
-                      {"Até 10 atendentes"}
+                      {"01 número de WhatsApp"}
                     </span>
                   </li>
                   <li className="flex items-center gap-2.5">
@@ -268,7 +268,7 @@ export function PricingSection() {
                       {"check_circle"}
                     </span>
                     <span className="font-body text-[14px] text-on-navy">
-                      {"IA de atendimento 24h"}
+                      {"05 atendentes"}
                     </span>
                   </li>
                   <li className="flex items-center gap-2.5">
@@ -279,7 +279,7 @@ export function PricingSection() {
                       {"check_circle"}
                     </span>
                     <span className="font-body text-[14px] text-on-navy">
-                      {"Pré-orçamento automático"}
+                      {"Transcrição de Audio"}
                     </span>
                   </li>
                   <li className="flex items-center gap-2.5">
@@ -290,7 +290,7 @@ export function PricingSection() {
                       {"check_circle"}
                     </span>
                     <span className="font-body text-[14px] text-on-navy">
-                      {"Insights de IA no dashboard"}
+                      {"Upgrade adicional de IA de atendimento 24h"}
                     </span>
                   </li>
                   <li className="flex items-center gap-2.5">
@@ -301,15 +301,26 @@ export function PricingSection() {
                       {"check_circle"}
                     </span>
                     <span className="font-body text-[14px] text-on-navy">
-                      {"Automações e campanhas"}
+                      {"Upgrade adicional de Insights de IA no dashboard"}
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <span
+                      className="material-symbols-outlined text-[19px] text-emerald-bright shrink-0"
+                      aria-hidden="true"
+                    >
+                      {"check_circle"}
+                    </span>
+                    <span className="font-body text-[14px] text-on-navy">
+                      {"Upgrade adicional de Copilot no atendimento"}
                     </span>
                   </li>
                 </ul>
               </div>
               <footer>
-                <a
-                  href="https://api.whatsapp.com/send/?phone=556992712747&text=Quero+agendar+uma+demonstra%C3%A7%C3%A3o+do+CEConnect&type=phone_number&app_absent=0"
-                  target="_blank"
+                <button
+                  type="button"
+                  onClick={() => setIsAiModalOpen(true)}
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-[14.5px] font-bold shadow-lg shadow-emerald-bright/30 hover:bg-light-surface transition-colors"
                 >
                   <span>
@@ -318,7 +329,7 @@ export function PricingSection() {
                   <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                     {"arrow_forward"}
                   </span>
-                </a>
+                </button>
               </footer>
             </article>
           </div>
@@ -339,7 +350,7 @@ export function PricingSection() {
                   <span
                     className="px-2.5 py-0.5 rounded-full bg-sky-tint text-on-sky-tint font-label text-[11px] font-semibold"
                   >
-                    {"ESCALA ENTERPRISE"}
+                    {"ESCALA PERSONALIZADA"}
                   </span>
                   <span className="font-label text-[11px] text-light-on-surface-variant">
                     {"Multi-setor · Ilimitado"}
@@ -349,7 +360,7 @@ export function PricingSection() {
                   data-design-text-token="title-lg"
                   className="font-headline text-[24px] font-bold text-navy pt-1"
                 >
-                  {"Ilimitado"}
+                  {"Ouro"}
                 </h3>
                 <p className="font-body text-[13.5px] text-light-on-surface-variant leading-snug">
                   {"Para operações grandes, com vários números e setores."}
@@ -492,6 +503,92 @@ export function PricingSection() {
           </div>
         </div>
       </div>
-    </section>
+      </section>
+      {isAiModalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-navy/70 p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prata-ai-modal-title"
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setIsAiModalOpen(false);
+            }}
+            className="relative w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl sm:p-8"
+          >
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setIsAiModalOpen(false)}
+              aria-label="Fechar"
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full text-light-on-surface-variant transition-colors hover:bg-light-surface-container"
+            >
+              <span className="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+            <div className="flex flex-col gap-5">
+              <div className="pr-10">
+                <h2 id="prata-ai-modal-title" className="font-headline text-2xl font-bold text-navy">
+                  {"Personalize seu plano Prata"}
+                </h2>
+                <p className="mt-2 font-body text-sm leading-relaxed text-light-on-surface-variant">
+                  {"Escolha se deseja contratar os adicionais de IA. Você também pode seguir sem eles."}
+                </p>
+              </div>
+              <fieldset className="flex flex-col gap-3">
+                <legend className="sr-only">{"Opções de IA"}</legend>
+                <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-light-outline-variant p-4 transition-colors hover:bg-light-surface-container-low">
+                  <input
+                    type="radio"
+                    name="prata-ai-option"
+                    checked={includesAi === true}
+                    onChange={() => setIncludesAi(true)}
+                    className="mt-1 h-4 w-4 accent-emerald"
+                  />
+                  <span className="flex flex-col gap-1">
+                    <span className="font-label text-sm font-semibold text-navy">
+                      {"Adicionar os recursos de IA"}
+                    </span>
+                    <span className="font-body text-sm leading-relaxed text-light-on-surface-variant">
+                      {"IA de atendimento 24h, Insights de IA no dashboard e Copilot no atendimento. Adicional de R$ 149,90; plano total: R$ 489,90/mês."}
+                    </span>
+                  </span>
+                </label>
+                <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-light-outline-variant p-4 transition-colors hover:bg-light-surface-container-low">
+                  <input
+                    type="radio"
+                    name="prata-ai-option"
+                    checked={includesAi === false}
+                    onChange={() => setIncludesAi(false)}
+                    className="mt-1 h-4 w-4 accent-emerald"
+                  />
+                  <span className="flex flex-col gap-1">
+                    <span className="font-label text-sm font-semibold text-navy">
+                      {"Seguir sem IA"}
+                    </span>
+                    <span className="font-body text-sm text-light-on-surface-variant">
+                      {"Plano Prata por R$ 339,40/mês."}
+                    </span>
+                  </span>
+                </label>
+              </fieldset>
+              <p className="font-body text-xs leading-relaxed text-light-on-surface-variant">
+                {"O consumo de tokens da IA é de responsabilidade do cliente."}
+              </p>
+              <a
+                href={
+                  includesAi
+                    ? "https://api.whatsapp.com/send/?phone=556992712747&text=Quero+agendar+uma+demonstra%C3%A7%C3%A3o+do+plano+Prata+do+CEConnect+com+IA&type=phone_number&app_absent=0"
+                    : "https://api.whatsapp.com/send/?phone=556992712747&text=Quero+agendar+uma+demonstra%C3%A7%C3%A3o+do+plano+Prata+do+CEConnect&type=phone_number&app_absent=0"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center rounded-full bg-emerald-bright px-5 py-3.5 font-label text-sm font-bold text-on-emerald-bright transition-colors hover:bg-light-surface"
+              >
+                {"Continuar no WhatsApp"}
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
