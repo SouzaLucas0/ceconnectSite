@@ -4,8 +4,7 @@ export function SiteFooter() {
   return (
     <footer
       id="contato"
-      className="relative overflow-hidden bg-navy text-on-navy pt-section-lg pb-10"
-      style={{backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px)", backgroundSize: "26px 26px"} as CSSProperties}
+      className="blue-dots-dark relative overflow-hidden bg-navy text-on-navy pt-section-lg pb-10"
     >
       <div
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[340px] rounded-full bg-gradient-to-r from-emerald/20 via-dark-secondary/15 to-emerald/10 blur-[130px]"
@@ -63,7 +62,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-footer-topic="Quero contratar para minha empresa"
-                    className="footer-topic-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-label font-semibold bg-emerald-bright/20 border border-emerald-bright text-emerald-bright transition-all cursor-pointer"
+                    className="cta-green-shadow-pulse footer-topic-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-label font-semibold bg-emerald-bright/20 border border-emerald-bright text-emerald-bright transition-all cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                       {"rocket_launch"}
@@ -152,7 +151,7 @@ export function SiteFooter() {
                   data-component-id="button-with-icon"
                   data-component-type="button"
                   data-component-variant="with-icon"
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-[14.5px] font-bold shadow-lg shadow-emerald-bright/25 hover:bg-light-surface transition-colors"
+                  className="cta-green-shadow-pulse w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-[14.5px] font-bold shadow-lg shadow-emerald-bright/25 hover:bg-light-surface transition-colors"
                 >
                   <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                     {"chat"}

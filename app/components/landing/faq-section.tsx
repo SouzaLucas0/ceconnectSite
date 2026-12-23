@@ -1,8 +1,6 @@
-import type { CSSProperties } from "react";
-
 export function FaqSection() {
   return (
-    <section id="duvidas" className="relative overflow-hidden bg-[#EAF2FE] py-section-lg">
+    <section id="duvidas" className="blue-dots-light relative overflow-hidden bg-[#EAF2FE] py-section-lg">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#F3F8FF]/85 to-transparent"
         aria-hidden="true"
@@ -74,7 +72,7 @@ export function FaqSection() {
                 data-design-text-token="body-md"
                 className="font-body text-body-md text-light-on-surface-variant"
               >
-                {"Depende do plano escolhido: até 3 atendentes no Essencial, até 10 no Profissional e atendentes ilimitados no plano Ilimitado, todos usando o mesmo número simultaneamente."}
+                {"Depende do plano escolhido: até 03 atendentes no Bronze, até 05 no Prata e atendentes ilimitados no plano Ouro, todos usando o mesmo número simultaneamente."}
               </p>
             </div>
           </details>

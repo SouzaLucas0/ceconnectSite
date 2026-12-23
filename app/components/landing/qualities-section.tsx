@@ -4,14 +4,9 @@ export function QualitiesSection() {
   return (
     <section
       id="qualidades"
-      className="relative overflow-hidden py-20 lg:py-28"
+      className="blue-dots-light relative overflow-hidden py-20 lg:py-28"
       style={{background: "linear-gradient(180deg, #F3F8FF 0%, #EAF3FF 20%, #E3EEFE 55%, #ECF4FF 86%, #E8F0FD 100%)"} as CSSProperties}
     >
-      <div
-        className="pointer-events-none absolute inset-0 z-0 opacity-[0.45]"
-        style={{backgroundImage: "linear-gradient(to right, rgba(11, 19, 59, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(11, 19, 59, 0.035) 1px, transparent 1px)", backgroundSize: "48px 48px", maskImage: "radial-gradient(ellipse 88% 76% at 50% 56%, #000 28%, transparent 92%)", WebkitMaskImage: "radial-gradient(ellipse 88% 76% at 50% 56%, #000 28%, transparent 92%)"} as CSSProperties}
-        aria-hidden="true"
-      ></div>
       <div
         className="pointer-events-none absolute top-[55%] left-[76%] -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full blur-3xl opacity-85"
         style={{background: "radial-gradient(circle, rgba(0, 108, 74, 0.16) 0%, rgba(0, 101, 145, 0.10) 48%, transparent 75%)"} as CSSProperties}

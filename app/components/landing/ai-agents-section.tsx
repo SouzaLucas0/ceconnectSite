@@ -4,14 +4,9 @@ export function AiAgentsSection() {
   return (
     <section
       id="agentes-ia"
-      className="relative overflow-hidden py-20 lg:py-28"
+      className="blue-dots-light relative overflow-hidden py-20 lg:py-28"
       style={{background: "linear-gradient(180deg, #F3F8FF 0%, #ECF4FF 20%, #E7F1FE 56%, #EEF5FF 88%, #F3F8FF 100%)"} as CSSProperties}
     >
-      <div
-        className="pointer-events-none absolute inset-0 z-0 opacity-[0.45]"
-        style={{backgroundImage: "radial-gradient(rgba(0, 101, 145, 0.14) 1px, transparent 1px)", backgroundSize: "28px 28px", maskImage: "radial-gradient(ellipse 90% 80% at 50% 45%, #000 30%, transparent 92%)", WebkitMaskImage: "radial-gradient(ellipse 90% 80% at 50% 45%, #000 30%, transparent 92%)"} as CSSProperties}
-        aria-hidden="true"
-      ></div>
       <div
         className="pointer-events-none absolute top-[18%] right-[8%] w-[520px] h-[520px] rounded-full blur-3xl opacity-75"
         style={{background: "radial-gradient(circle, rgba(0, 101, 145, 0.12) 0%, rgba(73, 191, 143, 0.08) 50%, transparent 75%)"} as CSSProperties}

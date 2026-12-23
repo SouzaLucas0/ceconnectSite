@@ -6,6 +6,29 @@ html {
   scroll-behavior: smooth;
 }
 
+.blue-dots-light,
+.blue-dots-dark {
+  position: relative;
+}
+
+.blue-dots-light::before,
+.blue-dots-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: 26px 26px;
+}
+
+.blue-dots-light::before {
+  background-image: radial-gradient(rgba(11, 19, 59, 0.055) 1px, transparent 1px);
+}
+
+.blue-dots-dark::before {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
 .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
       display: inline-block;
       width: 1em;
@@ -28,6 +51,37 @@ html {
       0% { opacity: 0; transform: translateY(28px); }
       100% { opacity: 1; transform: translateY(0); }
     }
+
+    @keyframes headerEnterFromLeft {
+      0% { opacity: 0; transform: translateX(-18px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes headerEnterFromTop {
+      0% { opacity: 0; transform: translateY(-14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes headerEnterFromRight {
+      0% { opacity: 0; transform: translateX(18px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    .header-logo-enter { animation: headerEnterFromLeft 650ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both; }
+    .header-nav-enter-1 { animation: headerEnterFromTop 600ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both; }
+    .header-nav-enter-2 { animation: headerEnterFromTop 600ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both; }
+    .header-nav-enter-3 { animation: headerEnterFromTop 600ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both; }
+    .header-nav-enter-4 { animation: headerEnterFromTop 600ms cubic-bezier(0.22, 1, 0.36, 1) 350ms both; }
+    .header-nav-enter-5 { animation: headerEnterFromTop 600ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both; }
+    .header-action-enter-1 { animation: headerEnterFromRight 650ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+    .header-action-enter-2 { animation: headerEnterFromRight 650ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both; }
+
+    @keyframes ctaGreenShadowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 196, 125, 0.18), 0 0 0 rgba(0, 196, 125, 0); }
+      50% { box-shadow: 0 0 0 5px rgba(0, 196, 125, 0.12), 0 0 24px rgba(0, 196, 125, 0.55); }
+    }
+
+    .cta-green-shadow-pulse:hover { animation: ctaGreenShadowPulse 1.4s ease-in-out infinite; }
 
     @keyframes mascotGrandEntrance {
       0% { opacity: 0; transform: scale(0.55) translateY(56px) rotate(-6deg); }
@@ -240,6 +294,13 @@ html {
     .animate-ai-bolt { animation: aiBoltPulse 2.4s ease-in-out infinite; }
     .animate-ai-summary { animation: aiSummaryShimmer 3.2s ease-in-out infinite; }
 
+    @keyframes pricingSilverGlow {
+      0%, 100% { opacity: 0.55; transform: scale(0.94); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    .animate-pricing-silver-glow { animation: pricingSilverGlow 3.8s ease-in-out infinite; }
+
     @keyframes flowDash {
       to { stroke-dashoffset: -24; }
     }
@@ -301,6 +362,16 @@ html {
       .animate-ai-route-3,
       .animate-ai-bolt,
       .animate-ai-summary,
+      .animate-pricing-silver-glow,
+      .header-logo-enter,
+      .header-nav-enter-1,
+      .header-nav-enter-2,
+      .header-nav-enter-3,
+      .header-nav-enter-4,
+      .header-nav-enter-5,
+      .header-action-enter-1,
+      .header-action-enter-2,
+      .cta-green-shadow-pulse,
       .flow-line-animated,
       #ce-live-dashboard.ce-charts-animate .ce-spark-path,
       #ce-live-dashboard.ce-charts-animate .ce-donut-enter,

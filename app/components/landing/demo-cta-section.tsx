@@ -1,11 +1,8 @@
-import type { CSSProperties } from "react";
-
 export function DemoCtaSection() {
   return (
     <section
       id="cta-demo"
-      className="relative overflow-hidden bg-navy text-on-navy py-14 lg:py-20"
-      style={{backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px)", backgroundSize: "24px 24px"} as CSSProperties}
+      className="blue-dots-dark relative overflow-hidden bg-navy text-on-navy py-14 lg:py-20"
     >
       <div
         className="pointer-events-none absolute top-1/2 left-1/4 -translate-y-1/2 w-[480px] h-[300px] rounded-full bg-emerald/20 blur-[120px]"
@@ -99,7 +96,7 @@ export function DemoCtaSection() {
                 data-component-id="button-with-icon"
                 data-component-type="button"
                 data-component-variant="with-icon"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-[14.5px] font-bold shadow-lg shadow-emerald-bright/25 hover:bg-light-surface transition-colors whitespace-nowrap"
+                className="cta-green-shadow-pulse inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-[14.5px] font-bold shadow-lg shadow-emerald-bright/25 hover:bg-light-surface transition-colors whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-[19px]" aria-hidden="true">
                   {"chat"}

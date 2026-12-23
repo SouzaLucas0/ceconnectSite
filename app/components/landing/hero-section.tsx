@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-navy text-on-navy py-section-sm md:py-section-lg">
+    <section className="blue-dots-dark relative overflow-hidden bg-navy text-on-navy py-section-sm md:py-section-lg">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-dark-surface-container-high/35 to-transparent"
         aria-hidden="true"
@@ -53,7 +53,7 @@ export function HeroSection() {
               data-component-type="button"
               data-component-variant="with-icon"
               target="_blank"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface"
+              className="cta-green-shadow-pulse inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface"
             >
               <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                 {"chat"}

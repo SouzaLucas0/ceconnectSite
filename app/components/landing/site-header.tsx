@@ -1,15 +1,44 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useState } from "react";
 
 export function SiteHeader() {
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateHeader = () => setHasScrolled(window.scrollY > 0);
+
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 bg-navy text-on-navy border-b border-dark-outline-variant">
+    <header
+      className={`sticky top-0 z-40 text-on-navy border-b transition-[background-color,backdrop-filter,border-color,box-shadow] duration-300 motion-reduce:transition-none ${
+        hasScrolled
+          ? "bg-navy/85 backdrop-blur-md border-dark-outline-variant/70 shadow-[0_12px_36px_-8px_rgba(0,0,0,0.55)]"
+          : "bg-navy border-dark-outline-variant"
+      }`}
+    >
       <div
-        className="max-w-7xl mx-auto px-gutter-lg h-18 py-3 flex items-center justify-between gap-gutter-lg"
+        className={`max-w-7xl mx-auto px-gutter-lg flex items-center justify-between gap-gutter-lg transition-[height,padding] duration-300 motion-reduce:transition-none ${
+          hasScrolled ? "h-14 py-1" : "h-18 py-3"
+        }`}
       >
-        <a href="#" className="inline-flex items-center gap-gutter-sm shrink-0">
-          <img src="/logo-ceconnect.png" alt="" className="h-8 w-12 object-cover" aria-hidden="true" />
+        <a href="#" className="header-logo-enter inline-flex items-center gap-gutter-sm shrink-0">
+          <img
+            src="/logo-ceconnect.png"
+            alt=""
+            className={`object-cover transition-all duration-300 motion-reduce:transition-none ${
+              hasScrolled ? "h-6 w-9" : "h-8 w-12"
+            }`}
+            aria-hidden="true"
+          />
           <span
-            className="font-headline text-title-lg tracking-tight text-on-navy"
+            className={`font-headline tracking-tight text-on-navy transition-all duration-300 motion-reduce:transition-none ${
+              hasScrolled ? "text-base" : "text-title-lg"
+            }`}
             data-design-text-token="title-lg"
           >
             {"CEConnect"}
@@ -18,7 +47,7 @@ export function SiteHeader() {
         <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-gutter-xl">
           <a
             href="#recursos"
-            className="font-label text-label-lg text-on-navy-muted hover:text-on-navy transition-colors duration-state-change"
+            className="header-nav-enter-1 font-label text-label-lg text-on-navy-muted hover:text-on-navy transition-colors duration-state-change"
           >
             <span data-design-text-token="label-lg">
               {"Recursos"}
@@ -26,7 +55,7 @@ export function SiteHeader() {
           </a>
           <a
             href="#automacao"
-            className="font-label text-label-lg text-on-navy-muted hover:text-on-navy transition-colors duration-state-change"
+            className="header-nav-enter-2 font-label text-label-lg text-on-navy-muted hover:text-on-navy transition-colors duration-state-change"
           >
             <span data-design-text-token="label-lg">
               {"Automação"}
@@ -34,7 +63,7 @@ export function SiteHeader() {
           </a>
           <a
             href="#gestao-monitoramento"
-            className="font-label text-label-lg text-on-navy-muted hover:text-on-navy transition-colors duration-state-change"
+            className="header-nav-enter-3 font-label text-label-lg text-on-navy-muted hover:text-on-navy transition-colors duration-state-change"
           >
             <span data-design-text-token="label-lg">
               {"Como funciona"}
@@ -42,7 +71,7 @@ export function SiteHeader() {
           </a>
           <a
             href="#planos"
-            className="font-label text-label-lg text-on-navy-muted hover:text-on-navy transition-colors duration-state-change"
+            className="header-nav-enter-4 font-label text-label-lg text-on-navy-muted hover:text-on-navy transition-colors duration-state-change"
           >
             <span data-design-text-token="label-lg">
               {"Planos"}
@@ -50,7 +79,7 @@ export function SiteHeader() {
           </a>
           <a
             href="#duvidas"
-            className="font-label text-label-lg text-on-navy-muted hover:text-on-navy transition-colors duration-state-change"
+            className="header-nav-enter-5 font-label text-label-lg text-on-navy-muted hover:text-on-navy transition-colors duration-state-change"
           >
             <span data-design-text-token="label-lg">
               {"Dúvidas"}
@@ -64,7 +93,9 @@ export function SiteHeader() {
             data-component-id="button-secondary-sm"
             data-component-type="button"
             data-component-variant="secondary"
-            className="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded-full border border-dark-outline-variant text-on-navy font-label text-label-lg transition-colors duration-state-change hover:bg-navy-elevated"
+            className={`header-action-enter-1 hidden sm:inline-flex items-center justify-center rounded-full border border-dark-outline-variant text-on-navy font-label transition-all duration-300 motion-reduce:transition-none hover:bg-navy-elevated ${
+              hasScrolled ? "px-3 py-1.5 text-[13px]" : "px-gutter-md py-2 text-label-lg"
+            }`}
           >
             <span data-design-text-token="label-lg">
               {"Acessar o CRM"}
@@ -76,9 +107,18 @@ export function SiteHeader() {
             data-component-type="button"
             data-component-variant="with-icon"
             target="_blank"
-            className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface"
+            className={`header-action-enter-2 cta-green-shadow-pulse inline-flex items-center justify-center rounded-full bg-emerald-bright text-on-emerald-bright font-label transition-all duration-300 motion-reduce:transition-none hover:bg-light-surface ${
+              hasScrolled
+                ? "gap-1 px-3 py-1.5 text-[13px]"
+                : "gap-gutter-sm px-gutter-lg py-2.5 text-label-lg"
+            }`}
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+            <span
+              className={`material-symbols-outlined transition-all duration-300 motion-reduce:transition-none ${
+                hasScrolled ? "text-[18px]" : "text-title-md"
+              }`}
+              aria-hidden="true"
+            >
               {"chat"}
             </span>
             <span data-design-text-token="label-lg">

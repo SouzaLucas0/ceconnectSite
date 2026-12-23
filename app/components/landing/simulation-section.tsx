@@ -2,12 +2,7 @@ import type { CSSProperties } from "react";
 
 export function SimulationSection() {
   return (
-    <section id="simulacao" className="relative overflow-hidden bg-navy text-on-navy py-section-lg">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.16]"
-        style={{backgroundImage: "linear-gradient(to right, rgba(137, 206, 255, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(137, 206, 255, 0.14) 1px, transparent 1px)", backgroundSize: "40px 40px", maskImage: "radial-gradient(ellipse 85% 75% at 50% 55%, #000 25%, transparent 90%)", WebkitMaskImage: "radial-gradient(ellipse 85% 75% at 50% 55%, #000 25%, transparent 90%)"} as CSSProperties}
-        aria-hidden="true"
-      ></div>
+    <section id="simulacao" className="blue-dots-dark relative overflow-hidden bg-navy text-on-navy py-section-lg">
       <div
         className="pointer-events-none absolute top-[55%] right-[6%] -translate-y-1/2 w-[580px] h-[580px] rounded-full bg-emerald-bright/20 blur-[110px]"
         aria-hidden="true"
@@ -179,7 +174,7 @@ export function SimulationSection() {
                 type="button"
                 disabled
                 aria-disabled="true"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-label-lg shadow-xl shadow-emerald-bright/25 hover:bg-light-surface transition-all duration-200"
+                className="cta-green-shadow-pulse w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-label-lg shadow-xl shadow-emerald-bright/25 hover:bg-light-surface transition-all duration-200"
               >
                 <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                   {"chat"}
@@ -268,13 +263,11 @@ export function SimulationSection() {
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="relative shrink-0">
                         <div
-                          className="w-10 h-10 rounded-full bg-navy/10 border border-navy/10 flex items-center justify-center overflow-hidden"
+                          className="w-10 h-10 rounded-full bg-emerald/10 border border-emerald/20 flex items-center justify-center"
                         >
-                          <img
-                            src="https://lh3.googleusercontent.com/aida/ALJJyrAr3js9IoDQipW3-MNpqwae0pDQRbSdNVDAfl8wo09euIUIDBzqgkTKXt2QfrfYk36u3PShvPgeXT1A0X1KxO5y6YclZoM0VZZo-rd5QYJK8mnGUnET6piNj7_xf0MCpsPLZQ7G5IFvTl5k4QYr7sEIx5_P6c4elVZytVlDA4aMj2iIaP-oU65HcnD6u8O0SZQFysSxvqbuT_SY0KTmXwklDMv9OhwJC3v13IY6bsoGWByUPZTX6ptof-w"
-                            alt="Agente de IA do CEConnect"
-                            className="w-full h-full object-cover object-top"
-                           />
+                          <span className="material-symbols-outlined text-[24px] text-emerald" aria-hidden="true">
+                            {"smart_toy"}
+                          </span>
                         </div>
                         <span
                           className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#25D366] border-2 border-white flex items-center justify-center"

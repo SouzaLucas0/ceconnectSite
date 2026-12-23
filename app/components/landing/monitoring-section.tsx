@@ -4,13 +4,8 @@ export function MonitoringSection() {
   return (
     <section
       id="gestao-monitoramento"
-      className="relative scroll-mt-20 overflow-hidden bg-navy text-on-navy py-section-lg"
+      className="blue-dots-dark relative scroll-mt-20 overflow-hidden bg-navy text-on-navy py-section-lg"
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.14]"
-        style={{backgroundImage: "linear-gradient(to right, rgba(137, 206, 255, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(137, 206, 255, 0.14) 1px, transparent 1px)", backgroundSize: "40px 40px", maskImage: "radial-gradient(ellipse 88% 78% at 50% 50%, #000 25%, transparent 92%)", WebkitMaskImage: "radial-gradient(ellipse 88% 78% at 50% 50%, #000 25%, transparent 92%)"} as CSSProperties}
-        aria-hidden="true"
-      ></div>
       <div
         className="pointer-events-none absolute top-[18%] right-[6%] w-[520px] h-[520px] rounded-full bg-emerald-bright/15 blur-[120px]"
         aria-hidden="true"

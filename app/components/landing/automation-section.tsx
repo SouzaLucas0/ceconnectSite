@@ -4,8 +4,7 @@ export function AutomationSection() {
   return (
     <section
       id="automacao"
-      className="relative overflow-hidden bg-[#EEF5FF] text-light-on-surface py-section-lg"
-      style={{backgroundImage: "radial-gradient(rgba(19, 29, 82, 0.14) 1px, transparent 1px)", backgroundSize: "22px 22px"} as CSSProperties}
+      className="blue-dots-light relative overflow-hidden bg-[#EEF5FF] text-light-on-surface py-section-lg"
     >
       <div
         className="pointer-events-none absolute top-[14%] left-[8%] w-[440px] h-[440px] rounded-full bg-light-secondary/10 blur-[100px]"

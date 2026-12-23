@@ -10,8 +10,7 @@ export function PricingSection() {
     <>
       <section
         id="planos"
-        className="relative overflow-hidden bg-[#F3F8FF] py-section-lg"
-        style={{backgroundImage: "radial-gradient(rgba(11, 19, 59, 0.055) 1px, transparent 1px)", backgroundSize: "24px 24px"} as CSSProperties}
+        className="blue-dots-light relative overflow-hidden bg-[#F3F8FF] py-section-lg"
       >
       <div
         className="pointer-events-none absolute top-[18%] left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full bg-gradient-to-r from-emerald/15 via-light-secondary/15 to-emerald/15 blur-[120px]"
@@ -82,9 +81,12 @@ export function PricingSection() {
                 </div>
                 <h3
                   data-design-text-token="title-lg"
-                  className="font-headline text-[24px] font-bold text-navy pt-1"
+                  className="flex items-center gap-3 font-headline text-[24px] font-bold text-navy pt-1"
                 >
-                  {"Bronze"}
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F5E4D5] text-[#A65E2E]" aria-hidden="true">
+                    <span className="material-symbols-outlined text-[23px]">military_tech</span>
+                  </span>
+                  <span>{"Bronze"}</span>
                 </h3>
                 <p className="font-body text-[13.5px] text-light-on-surface-variant leading-snug">
                   {"Para quem está começando a organizar o atendimento."}
@@ -177,14 +179,18 @@ export function PricingSection() {
             </footer>
           </article>
           <div
-            className="lg:col-span-4 relative lg:-my-3 rounded-[26px] p-[2px] bg-gradient-to-b from-emerald-bright via-dark-secondary to-navy shadow-[0_32px_80px_-20px_rgba(11,19,59,0.5)]"
+            className="lg:col-span-4 relative isolate lg:-my-3 rounded-[26px] p-[2px] bg-gradient-to-b from-emerald-bright via-dark-secondary to-navy shadow-[0_32px_80px_-20px_rgba(11,19,59,0.5)]"
             data-reveal-bound="1"
           >
+            <div
+              className="pointer-events-none absolute -inset-5 z-0 rounded-[34px] bg-gradient-to-r from-[#D8DEE8]/60 via-[#9BB6F0]/55 to-[#D8DEE8]/60 blur-2xl animate-pricing-silver-glow"
+              aria-hidden="true"
+            ></div>
             <article
               data-component-id="card-action-featured"
               data-component-type="card"
               data-component-variant="action"
-              className="relative h-full overflow-hidden rounded-[24px] bg-navy text-on-navy p-7 lg:p-8 flex flex-col justify-between gap-7"
+              className="relative z-10 h-full overflow-hidden rounded-[24px] bg-navy text-on-navy p-7 lg:p-8 flex flex-col justify-between gap-7"
               style={{backgroundImage: "radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.22), transparent 48%), radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px)", backgroundSize: "auto, 20px 20px"} as CSSProperties}
             >
               <div className="flex flex-col gap-5">
@@ -209,9 +215,12 @@ export function PricingSection() {
                   </div>
                   <h3
                     data-design-text-token="title-lg"
-                    className="font-headline text-[26px] font-bold text-on-navy pt-1"
+                    className="flex items-center gap-3 font-headline text-[26px] font-bold text-on-navy pt-1"
                   >
-                    {"Prata"}
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#D8DEE8]" aria-hidden="true">
+                      <span className="material-symbols-outlined text-[23px]">workspace_premium</span>
+                    </span>
+                    <span>{"Prata"}</span>
                   </h3>
                   <p className="font-body text-[13.5px] text-on-navy-muted leading-snug">
                     {"Para quem já está mais avançado no atendimento."}
@@ -321,7 +330,7 @@ export function PricingSection() {
                 <button
                   type="button"
                   onClick={() => setIsAiModalOpen(true)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-[14.5px] font-bold shadow-lg shadow-emerald-bright/30 hover:bg-light-surface transition-colors"
+                  className="cta-green-shadow-pulse w-full inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-emerald-bright text-on-emerald-bright font-label text-[14.5px] font-bold shadow-lg shadow-emerald-bright/30 hover:bg-light-surface transition-colors"
                 >
                   <span>
                     {"Contratar no WhatsApp"}
@@ -358,9 +367,12 @@ export function PricingSection() {
                 </div>
                 <h3
                   data-design-text-token="title-lg"
-                  className="font-headline text-[24px] font-bold text-navy pt-1"
+                  className="flex items-center gap-3 font-headline text-[24px] font-bold text-navy pt-1"
                 >
-                  {"Ouro"}
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF1C2] text-[#A87900]" aria-hidden="true">
+                    <span className="material-symbols-outlined text-[23px]">emoji_events</span>
+                  </span>
+                  <span>{"Ouro"}</span>
                 </h3>
                 <p className="font-body text-[13.5px] text-light-on-surface-variant leading-snug">
                   {"Para operações grandes, com vários números e setores."}
@@ -581,7 +593,7 @@ export function PricingSection() {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center rounded-full bg-emerald-bright px-5 py-3.5 font-label text-sm font-bold text-on-emerald-bright transition-colors hover:bg-light-surface"
+                className="cta-green-shadow-pulse inline-flex w-full items-center justify-center rounded-full bg-emerald-bright px-5 py-3.5 font-label text-sm font-bold text-on-emerald-bright transition-colors hover:bg-light-surface"
               >
                 {"Continuar no WhatsApp"}
               </a>

@@ -4,8 +4,7 @@ export function TestimonialsSection() {
   return (
     <section
       id="depoimentos"
-      className="relative overflow-hidden bg-[#EAF2FE] text-light-on-surface py-section-lg"
-      style={{backgroundImage: "radial-gradient(rgba(11, 19, 59, 0.055) 1px, transparent 1px)", backgroundSize: "24px 24px"} as CSSProperties}
+      className="blue-dots-light hidden relative overflow-hidden bg-[#EAF2FE] text-light-on-surface py-section-lg"
     >
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-navy/10 to-transparent"
@@ -700,7 +699,7 @@ export function TestimonialsSection() {
               href="https://wa.me/556992712747?text=Ol%C3%A1!%20Vi%20os%20depoimentos%20e%20quero%20conhecer%20o%20CEConnect."
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#14D98A] text-navy font-title text-xs font-semibold hover:bg-[#34D399] transition-colors"
+              className="cta-green-shadow-pulse inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#14D98A] text-navy font-title text-xs font-semibold hover:bg-[#34D399] transition-colors"
             >
               <span>
                 {"Quero esse resultado"}
