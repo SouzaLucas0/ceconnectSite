@@ -52,7 +52,7 @@ export function PricingSection() {
             data-design-text-token="body-lg"
             className="font-body text-body-lg text-light-on-surface-variant text-pretty"
           >
-            {" Ative sua operação com implantação guiada, suporte humano no WhatsApp e valor fixo sem surpresas. "}
+            {" Ative sua operação com implantação guiada e suporte humano no WhatsApp"}
           </p>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch pt-2">
